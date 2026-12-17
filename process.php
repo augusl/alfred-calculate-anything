@@ -1,72 +1,45 @@
 <?php
 
-/**
- * Process
- *
- * Copyright (c) 2020 biati digital
- * This software is released under the MIT License.
- * https://opensource.org/licenses/MIT
- *
- * @author biati digital <https://www.biati.digital>
- * @version 2.0.1
- * @create date 12-11-2019
- * @modify date 06-09-2020
- */
+use Workflow\CalculateAnything;
 
-error_reporting(E_ALL & ~E_DEPRECATED & ~E_NOTICE);
 ini_set('display_errors', 'stderr');
-
-if (getenv('alfred_debug')) {
-    error_reporting(-1);
-}
-
+error_reporting(E_ALL);
 require_once __DIR__ . '/autoload.php';
-require_once __DIR__ . '/alfred/Alfred.php';
-require_once __DIR__ . '/workflow/calculateanything.php';
 
-use function Alfred\cleanQuery;
-
-$query = cleanQuery($query);
-$action = isset($action) ? $action : '';
-$calculate = new Workflow\CalculateAnything($query);
-$processed = [];
-$alfred = ['items' => []];
-
-switch ($action) {
-    case 'vat':
-        $processed = $calculate->processVat();
-        break;
-    case 'time':
-        $processed = $calculate->processTime();
-        break;
-    case 'color':
-        $processed = $calculate->processColor();
-        break;
-    default:
-        $processed = $calculate->processQuery();
+if (PHP_VERSION_ID < 80300 || !function_exists('mb_strtolower')) {
+    $message = \Alfred\getTranslation('general')['runtime'];
+    echo json_encode(['items' => [['title' => $message, 'subtitle' => 'brew install php', 'valid' => false]]], JSON_UNESCAPED_UNICODE);
+    return;
 }
 
-if (!empty($processed['rerun'])) {
-    $alfred['rerun'] = $processed['rerun'];
-    unset($processed['rerun']);
+// Also support the original PHP include contract used by older Script Filters.
+$action ??= $argv[1] ?? '';
+$query ??= $argv[2] ?? '';
 
-    if (!isset($processed['variables'])) {
-        $processed['variables'] = [];
+if ($action === 'len' || $action === 'count') {
+    // Measure Alfred's literal argument before the calculator normalizes text and spaces.
+    $length = (string) ($action === 'len' ? strlen($query) : mb_strlen($query, 'UTF-8'));
+    $items = $query === '' ? [] : [
+        ['title' => $query, 'subtitle' => $length, 'arg' => $length, 'valid' => true],
+    ];
+} else {
+    $workflow = new CalculateAnything($query);
+    try {
+        $items = match ($action) {
+            'vat' => $workflow->processVat(),
+            'time' => $workflow->processTime(),
+            'color' => $workflow->processColor(),
+            default => $workflow->processQuery(),
+        };
+    } catch (OverflowException) {
+        $items = [['title' => $workflow->getText('overflow'), 'valid' => false]];
     }
-
-    $processed['variables']['rerun'] = true;
 }
-
-if (isset($processed['variables'])) {
-    $alfred['variables'] = $processed['variables'];
-    unset($processed['variables']);
+$response = [];
+if (isset($items['rerun'])) {
+    $response['rerun'] = $items['rerun'];
+    $response['variables'] = ['rerun' => '1'];
+    unset($items['rerun']);
 }
-
-if ($processed) {
-    $alfred['items'] = $processed;
-    echo json_encode($alfred);
-    exit(0);
-}
-
-echo json_encode($alfred);
-exit(0);
+$response['items'] = array_values($items);
+echo json_encode($response, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR);

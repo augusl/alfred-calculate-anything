@@ -1,5 +1,79 @@
 # Changelog
 
+### v4.3.3
+
+- Fixed clocks before weekdays in English and Chinese. `1200 Monday`, `3pm next Monday` and ISO times ending in `Z` now keep the intended time. Invalid clock minutes are rejected.
+- Restored `time 2024-03-01 +100 Monday` as a count of Mondays. With a clock, `09:00 +530 Monday` still uses UTC+05:30. Use `+100 Mondays` to make the count explicit in either case.
+
+### v4.3.2
+
+- Fixed weekday calculations with time zones such as `GMT+8`, `UTC+0800` and `Etc/GMT+8`. A clock before the weekday keeps its time. Invalid and conflicting offsets are rejected.
+- Kept weekday shifts in the order entered, including `time 2024-03-01 +1 month 12:00+2 monday`. Simplified and Traditional Chinese queries now use the same time zone when choosing the year and calculating the date.
+- Added a time zone label to results for shorthand such as `time 2024-03-01 -5`. Adding a unit, as in `-5 days`, switches to date arithmetic.
+
+### v4.3.1
+
+- Fixed time calculations with abbreviations, fortnights and named weekdays. `+15 mins`, `- 1 fortnight` and `+2 monday` keep their quantities and follow the order entered.
+- Fixed the year used by Simplified and Traditional Chinese dates near New Year when a quantity precedes the time zone.
+- Preserved fractional seconds in Unix millisecond timestamps, short intervals and countdowns, including across daylight saving changes.
+- Incomplete inputs such as `+15` and `12-31 days` now prompt for a valid date. Use `GMT+15` for a clock or `12 - 31 days` to subtract from a short Unix timestamp.
+
+### v4.3.0
+
+- Added `len` for UTF-8 bytes and `count` for Unicode code points, following [Alfred Strlen](https://github.com/crispgm/alfred-strlen). Return copies and pastes the count into the active app.
+- Added Chinese keywords `字节数`, `位元組數`, `字符数` and `字元數`. All six keywords measure the original input, including spaces and combining marks.
+
+### v4.2.4
+
+- Fixed timestamps, countdowns and date differences across time zones. Relative dates and times use the input zone's calendar, including at midnight and New Year.
+- Enter a time zone alone, such as `time America/New_York`, to see its local clock. Queries also accept PHP's legacy zone names.
+- Rejected incomplete expressions such as `2024-03 hours` and out-of-range time zone offsets. Compact subtraction still handles month ends, clocks and Unix timestamps.
+
+### v4.2.3
+
+- In Chinese, `- 2月` subtracts two months even when followed by a clock or time zone. To compare dates, use `到` or `至`, or include the year or day in the second date.
+- Fixed compact date ranges such as `2024年3月1日-2024年2月29日`. Incomplete expressions such as `2024-03-01 hours` now return an error.
+- Accepted fixed offsets such as `GMT+8`, `GMT-04:30` and `UTC+08:00` in time queries.
+- Added `America/Ciudad_Juarez`, `America/Coyhaique` and `Europe/Kyiv` to the time zone menu. Existing selections, including `Europe/Kiev`, remain available.
+
+### v4.2.2
+
+- Fixed numeric tickers such as `1 888 in USD` and default targets for `1 401JK`. Grouped amounts such as `1 888 USD` still work.
+- Fixed currency names ending in a Swedish conversion word, including `Kyrgyzstani som` and `Uzbekistan som`.
+- Preserved month-end and leap-year adjustments when a clock time or time zone follows the offset. Named time zones such as `America/New_York` are accepted.
+- Concurrent cryptocurrency lookups now merge their cached prices under a short lock after each network request.
+
+### v4.2.1
+
+- Fixed full currency names such as `100 us dollars` and `100 canadian dollars` so they use the configured targets. Full-width `＠` works for exact crypto lookups.
+- Custom tickers now match without regard to case. Ambiguous active matches return an error. The workflow refreshes old custom prices while preserving cached CoinMarketCap IDs.
+- Applied signed date offsets from left to right, including month-end and leap-day adjustments. Fixed Chinese month subtraction in chains and rejected conflicting time-of-day labels.
+- Preserved explicit time zones during date calculations and corrected elapsed hours, minutes and seconds across daylight saving changes.
+
+### v4.2.0
+
+- Refreshed the CoinMarketCap directory to 7,672 assets. Use `@slug` to select a specific asset. Built-in prices are fetched and cached by ID. Old ticker-only quotes expire on upgrade.
+- Added optional public CoinMarketCap quotes and Frankfurter daily reference rates. The default crypto cache lifetime is now one hour. Explicit cache settings take precedence.
+- Aligned the five language catalogues, covering 154 current fiat codes plus regional rates, metals and legacy entries. Added Simplified and Traditional Chinese crypto aliases and fixed the peso and cedi signs.
+- Corrected month subtraction, short-month and leap-year arithmetic, Chinese midnight and date ranges. Shared the time icon across all three keywords and removed obsolete settings translations.
+
+### v4.1.1
+
+- Fixed Chinese date ranges, countdowns, partial dates, midnight, weekday offsets and percentage expressions with spaces. Spanish and Swedish dates now use local midnight for tomorrow and yesterday.
+- Corrected localized pixel bases, ambiguous VAT input, mixed-unit rounding and full-width dollar signs. Existing Chinese currency names remain valid.
+- Prevented unranked coins from overriding ranked quotes. Ambiguous quotes are skipped. Numeric tickers require a target or a slug.
+- The launcher now skips incompatible PHP installations without starting a second interpreter on a successful query.
+
+### v4.1.0
+
+- Updated the Script Filters for Alfred 6.0.6 and PHP 8.3–8.6. One filter handles numeric prefixes, including full-width digits. All filters pass the query as a literal argument.
+- Added Simplified and Traditional Chinese, including localized results, error messages, date expressions and separate keywords for time, VAT and color.
+- Replaced the older date dependencies with PHP's built-in date handling. Fixed time zones, calendar differences, workdays and timestamp conversion.
+- Corrected unit factors, data sizes, percentage comparisons, VAT calculations, typography conversions and clipboard values. Zero and negative inputs are supported.
+- Enabled the color keyword and conversions in both directions, including alpha channels.
+- Fixed fiat and cryptocurrency cross-rates, configurable target currencies and quote caching. The workflow now requests only missing cryptocurrency quotes and handles provider errors without exposing API keys.
+- Added offline regression tests and a script for building and testing the importable workflow.
+
 ### v4.0.7
 
 - Fixed: Removed old file from process

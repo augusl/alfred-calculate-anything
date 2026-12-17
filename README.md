@@ -1,37 +1,67 @@
 # Calculate Anything
 
-Calculate Anything is a workflow for Alfred 5, that uses **natural language** and is able to calculate multiple things like currency, cryptocurrency, time, vat, px, em, rem, percentage, and more.
+Calculate Anything is a natural language calculator for **Alfred 6.0.6** on macOS. It runs on **PHP 8.3–8.6**. Start with a number for conversions. Use `time`, `vat` or `color` for dates, tax and colors, and `len` or `count` for text length.
 
 <p align="center">
 <img src="https://i.ibb.co/LZnQcCL/calculate-anything-gh.jpg">
 </p>
 
-## Why
-
-There are several conversion workflows out there but I wanted a workflow that worked naturally. For example, you can open Alfred, type `100 + 9` and get a result. No need for keywords or hotkeys -- it just works. With Calculate Anything you can do the same, simply type `100 + 16%`, `100 euros to usd`, `100km in cm` or `100 years to hours` and many more.
-
-## Features
-
-- **Natural language** - type `100 euros to dollars`, `100 euros in usd`, `100€ to $`, `100eur usd`, `100 euros a dolares` -- it does not matter, the same result will be displayed
-- **Multiple languages** - the workflow has support for natural language in English, Spanish and Swedish
-- **Currency** - Up to 168 currencies
-- **Cryptocurrency** - Support for 5,000 cryptocurrencies
-- **Units** - `100 kilometers to meters` or `100 km to m` or simply `100km m`
-- **Data Storage** - `100 gigabytes in megabytes`, `2 gb to mb`, `400MiB to kib`, `2tb gb` etc.
-- **Percentages** - `100 + 16%`, `100 - 16%`, `40 as a % of 50`, `20 is what % of 50` etc.
-- **px,em,rem,pt** - `12px` or `12px to em` or `12px pt`
-- **Time** - `time +15 years`, `time now plus 6 hours` or convert a timestamp
-- **VAT** - value added tax calculations, we all need this
-- **Translations** You can create your own translations to display results in your language
-- **Keywords** Extend the natural language support so you can type `100 dolares a pesos` and see the result of `100usd to mxn`
-
 ## Installation
 
-Install from the [workflow gallery](https://alfred.app/workflows/biatidigital/calculate-anything/) if dependencies are not automatically installed by Alfred you can install them directly from Alfred https://www.alfredapp.com/help/kb/dependencies/ or manually install PHP with brew `brew install php`.
+1. Install a PHP CLI with `mbstring`. With Homebrew, run `brew install php`. The launcher tries PHP on the shell path, then Homebrew on Apple Silicon and Intel Macs. It skips versions below 8.3 and interpreters without `mbstring`.
+2. To build from source, run `python3 scripts/package.py` in the repository. The workflow includes all its PHP code and runs without Composer or a `vendor` directory.
+3. Double-click the `.alfredworkflow` file in `dist/` and import it into Alfred. Open **Configure Workflow** to choose a language, number formats, default currencies, time zone, VAT rate and pixel base.
+
+Unit, storage, percentage, typography, date, VAT and color calculations work offline. Online rates require PHP cURL. Choose a provider or enter a key as described below. The optional PHP Intl extension adds Unicode normalization and localized day and month names. Enable BCMath for exact large byte and bit counts beyond floating-point precision.
+
+## 简体中文与繁體中文
+
+在 **Configure Workflow → Language** 中选择 **简体中文** 或 **繁體中文**。两种中文模式均支持简繁混合输入、英文缩写及全角数字。默认语言是英文。时间、税额和颜色的中文关键词也可直接使用。
+
+在 **Configure Workflow → Language** 選擇 **繁體中文** 後，結果、操作提示及錯誤訊息會以繁體中文顯示。可在同一頁設定時區、匯率金鑰、稅率及像素基準。
+
+| 功能 | 简体中文 | 繁體中文 |
+| --- | --- | --- |
+| 长度 / 長度 | `100公里转米` | `100公里轉公尺` |
+| 存储 / 儲存 | `1千字节转比特` | `8位元換位元組` |
+| 百分比 | `20占50的百分比` | `20佔50的百分比` |
+| 字号 / 字級 | `12像素转rem` | `12像素轉rem` |
+| 时间 / 時間 | `时间 明天下午3点半` | `時間 3個工作日後` |
+| 世界时钟 / 世界時鐘 | `时间 America/New_York` | `時間 Asia/Taipei` |
+| UTF-8 字节数 / 位元組數 | `字节数 你好` → 6 | `位元組數 你好` → 6 |
+| Unicode 字符数 / 字元數 | `字符数 你好` → 2 | `字元數 你好` → 2 |
+| 税额 / 稅額 | `增值税 400` | `營業稅 400` 或 `增值稅 400` |
+| 颜色 / 顏色 | `颜色 #09f 转 rgb` | `顏色 #09f 轉 rgb` |
+| 汇率 / 匯率 | `100美元转人民币` | `100美元轉新台幣` |
+| 加密货币 / 加密貨幣 | `0.5比特币换以太坊` | `1比特幣換台幣` |
+
+- `len` 统计 UTF-8 字节数，`count` 统计 Unicode 码点。空格也计入长度。按回车复制并粘贴数字。
+- `len` 計算 UTF-8 位元組數，`count` 計算 Unicode 碼位。空格也計入長度。按 Return 複製並貼上數字。
+- 人民币请用 `CNY`、`RMB` 或 `人民币`。`¥` 和 `￥` 均表示日元。只输入年或月时，取该年或该月首日零点。`晚上12点` 表示次日零点。
+- 人民幣請用 `CNY`、`RMB` 或 `人民幣`。`¥` 和 `￥` 均表示日圓。只輸入年或月時，取該年或該月首日零點。`晚上12點` 表示次日零點。
+
+`时间 2024年1月1日到2024年3月1日有几天` → `60天`。若要查看年月日的差距，可用 `時間 2024年1月1日至2024年3月1日` → `2個月`。
+
+- `时间 2024年3月31日 - 1月 下午3点` 表示减一个月，得到 2024 年 2 月 29 日 15:00。计算日期差可用 `今年3月1日到3月 下午3点` 或 `今年3月1日 - 3月1日 下午3点`，结果都是 15 小时。
+- `時間 2024年3月31日 - 1月 下午3點` 表示減一個月，得到 2024 年 2 月 29 日 15:00。計算日期差可用 `今年3月1日至3月 下午3點` 或 `今年3月1日 - 3月1日 下午3點`，結果都是 15 小時。
+- 日期按输入顺序计算。连续加减时请写出每一步的运算符，例如 `时间 2024年3月1日 - 3月 + 1天` 得到 2023 年 12 月 2 日。`下午3点` 和 `下午15点` 都表示 15:00。遇到 `上午13点` 这类冲突写法时会提示修改。
+- 日期按輸入順序計算。連續加減時請寫出每一步的運算符號，例如 `時間 2024年1月31日加1個月加1天` 得到 2024 年 3 月 1 日。`晚上9點` 和 `晚上21點` 都表示 21:00。遇到 `中午10點` 這類衝突寫法時會提示修改。
+- `时间 America/New_York` 显示纽约当地时间。`时间 明天上午9点 America/New_York` 按纽约的日期计算，再换算到你设置的时区。
+- `時間 America/New_York` 顯示紐約當地時間。`時間 明天上午9點 America/New_York` 依紐約的日期計算，再換算到你設定的時區。
+- `时间 GMT+8 下周一上午9点` 按东八区计算。日期后的 `-5` 表示 UTC−5，结果下方会标出时区。要减 5 天，请写 `-5 天`。
+- `時間 GMT+8 下週一上午9點` 依東八區計算。日期後的 `-5` 表示 UTC−5，結果下方會標出時區。要減 5 天，請寫 `-5 天`。
+- `时间 1200 下周一` 和 `时间 下周一中午12点` 等效。要指定第 100 个星期一，写 `+100 Mondays`，指定时区可写 `UTC+01:00`。
+- `時間 1200 下週一` 和 `時間 下週一中午12點` 相同。要指定第 100 個星期一，請寫 `+100 Mondays`，指定時區可寫 `UTC+01:00`。
+- `时间 今年 +1 天 America/New_York` 按纽约当地年份计算元旦的次日。`时间 +15 mins` 表示 15 分钟后。
+- `時間 今年 +1 天 America/New_York` 依紐約當地年份計算元旦的隔天。`時間 +15 mins` 表示 15 分鐘後。
+
+在 **汇率来源** 选择 **Frankfurter** 即可免密钥查每日参考汇率，例如 `100离岸人民币转美元`。加密货币可启用 **公开币价**，或填写 CoinMarketCap 密钥。输入 `1SOL转美元` 查询 Solana，输入 `1 @wrapped-solana 转美元` 指定同代码的 Wrapped Solana。
+
+在 **匯率來源** 選擇 **Frankfurter** 即可免金鑰查詢每日參考匯率，例如 `100離岸人民幣轉新台幣`。加密貨幣可啟用 **公開幣價**，或填入 CoinMarketCap 金鑰。輸入 `1索拉納換美元` 查詢 Solana，輸入 `1 @wrapped-solana 換美元` 指定同代碼的 Wrapped Solana。
 
 ## Configuration
 
-The workflow can be configured using the new workflow configuration panel included in ALfred 5.
+English keywords work in all five languages. The input decimal separator and the output format are independent. For example, set the input separator to comma to enter `1,5km to m`. Use **Command + Return** on a numeric result to copy a plain value with a decimal point.
 
 <p align="center">
 <img src="https://i.ibb.co/k65g7v7/config.webp">
@@ -39,9 +69,9 @@ The workflow can be configured using the new workflow configuration panel includ
 
 ## Currency
 
-You can use natural language or a few characters -- that's all! For example:
+Enter a value followed by names, currency codes or symbols.
 
-```sql
+```text
 - 100 us dollars in mexican pesos
 - 100 canadian dollars in argentinian peso
 - 100 euros to dollars
@@ -57,9 +87,7 @@ You can use natural language or a few characters -- that's all! For example:
 - 100eur (if no target the currency will be converted to the base currencies that you configured)
 ```
 
-You can set a base currencies so if you type for example **120 euros** it will be automatically converted to the currencies that you configured.
-
-All these examples just work. You can add spaces between the value and the currency or not.
+In **Set base currencies**, enter a comma-separated list such as `USD, EUR, SGD`. Enter `120 euros` to see one result for each currency. With an empty list, the target is USD.
 
 <p align="center">
 <img src="/assets/gifts/currency-v3.gif?raw=true">
@@ -67,7 +95,7 @@ All these examples just work. You can add spaces between the value and the curre
 
 ### Currency Modifiers
 
-When a result is displayed you can use action modifiers to copy the value in different formats:
+Use these shortcuts to copy a result.
 
 - **Return**
    Press Return to copy the value with format, for example 2,376.54
@@ -76,15 +104,15 @@ When a result is displayed you can use action modifiers to copy the value in dif
 - **Option + Return**
    Press Option + Return to copy the value of a single unit, for example 23.76
 
-### Currency API Key
+### Currency provider
 
-You need to get a _free_ API key from [https://fixer.io](https://fixer.io) -- it takes less than a minute! You can configure the API key in the new workflow configuration window.
+Choose **Currency provider** in **Configure Workflow**. The default, [Fixer](https://fixer.io/symbols), accepts a Fixer or APILayer key. [Frankfurter](https://frankfurter.dev/) offers daily reference rates without a key. It receives a request for a USD rate table and no user-entered amount. Each provider has its own cache, valid for 24 hours by default.
+
+All five languages recognize 181 codes. These include 154 current currency codes from [ISO 4217 List One](https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml) as checked on 2026-12-17. The remaining entries cover regional or offshore rates such as CNH, historical currencies, metals, accounting units and the transitional code VED. Use [VES for the Venezuelan bolívar](https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_170.pdf). A missing quote produces a message. Older codes such as SLL and ZWL are kept separate from SLE and ZWG.
 
 ### Currency Symbols
 
-You can use currency symbols in your query. For example `100¥ to €` will be converted from 100 Japanese yen to the equivalent in Euros. Here is a list of available symbols:
-
-**Please note: This list only shows symbols that can be used instead of the currency code, the workflow supports up to 168 currency codes.**
+Use `100¥ to €` for Japanese yen, or `100 RMB to EUR` for Chinese yuan. A full name such as `100 us dollars` uses the same configured targets as `100 USD`. These aliases are for the English configuration. When a symbol also represents a unit, specify a target or use the three-letter currency code.
 
 Symbol     | Currency       | Value
 ------     | -----------    | -----------
@@ -94,15 +122,14 @@ $          | USD.           | United States dollar.
 R$         | BRL.           | Brazilian real
 лв         | BGN            | Bulgarian lev
 ៛          | KHR            | Cambodian riel
-C¥         | CNY            | Renminbi|Chinese yuan
-C¥         | CNY            | Renminbi|Chinese yuan
+C¥, RMB    | CNY            | Chinese yuan
 ₡          | CRC            | Costa Rican colon
-₱          | CUP            | Cuban peso
+₱          | PHP            | Philippine peso
 Kč         | CZK            | Czech koruna
 kr         | DKK            | Danish krone
 RD$        | DOP            | Dominican peso
 £          | GBP            | Pound sterling
-¢          | GHS            | Ghanaian cedi
+₵          | GHS            | Ghanaian cedi
 Q          | GTQ            | Guatemalan quetzal
 L          | HNL            | Honduran lempira
 Ft         | HUF            | Hungarian forint
@@ -123,14 +150,19 @@ Gs         | PYG            | Paraguayan guaraní
 S/.        | PEN            | Peruvian Sol
 ₺          | TRY            | Turkish Lira
 TT$        | TTD            | Trinidad and Tobago dollar
-TT$        | TTD            | Trinidad and Tobago dollar
 ₴          | UAH            | Ukrainian hryvnia
 
 ## Cryptocurrency
 
-Calculate Anything can convert between 5,000 cryptocurrencies and you can define your own. Again, you can use natural language or simply pass the currency symbol.
+The bundled [CoinMarketCap catalogue](data/crypto-currencies.json) contains 7,672 active assets with 6,637 distinct case-insensitive tickers as of 2026-12-17. Each entry maps the slug in a CoinMarketCap URL to its asset ID and ticker. Quotes and cached prices use the ID, so a change in market ranking cannot switch an asset between queries.
 
-```sql
+- Use `1 SOL to USD` for Solana. Use `1 @wrapped-solana to USD` for the wrapped token. Both `@slug` and `＠slug` select the specific catalogue entry.
+- Fiat codes and common aliases take priority. `RON` selects the Romanian leu, `@ronin` selects Ronin. `sats` means fractions of bitcoin. Use `@sats-ordinals` for the SATS token.
+- Put a space before digit-leading symbols, e.g. `1 1INCH to USD` or `1 401JK`. For a numeric ticker, use a conversion word and a target. `1 888 in USD` converts one 888 token. `1 888 USD` means 1,888 dollars. To convert 1,888 IN tokens, use `1 888 IN to USD`.
+- The shortcuts `MATIC`, `RNDR` and `TON` select POL, RENDER and GRAM respectively. The result shows the current ticker. For other assets with the same spelling, use the slug.
+- Enter extra CoinMarketCap tickers in **Additional cryptocurrencies**, separated by commas. Matching ignores case. A custom ticker must identify a single active asset.
+
+```text
 - 2 bitcoins to dollars
 - 0.1 bitcoin in dollars
 - 5 bitcoins in ethereum
@@ -146,7 +178,7 @@ Calculate Anything can convert between 5,000 cryptocurrencies and you can define
 
 ### Cryptocurrency Modifiers
 
-When a result is displayed you can use action modifiers to copy the value in different formats:
+Use these shortcuts to copy a result.
 
 - **Return**
    Press Return to copy the value with format, for example 2,376.54
@@ -155,15 +187,17 @@ When a result is displayed you can use action modifiers to copy the value in dif
 - **Option + Return**
    Press Option + Return to copy the value of a single unit, for example 23.76
 
-### Cryptocurrency Api Key
+### Cryptocurrency quotes
 
-You need to get a free API key from [https://coinmarketcap.com/api/pricing/](https://coinmarketcap.com/api/pricing/). This takes less than a minute.
+Enter a [CoinMarketCap](https://coinmarketcap.com/api/pricing/) key or enable **Public crypto quotes** to use the [rate-limited public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api). The public option is off by default. A configured key takes priority. Only missing or expired IDs and custom tickers are requested. The amount stays on your Mac. Quotes are cached for one hour by default. Set the duration to `0.25` for 15 minutes or `0` to disable caching.
+
+Non-USD fiat conversions also use the selected currency provider. Converting between bitcoin and satoshis works offline.
 
 ## Units
 
 You can write your query using natural language or just a few characters. Either way works!
 
-```sql
+```text
 - 100 kilometers to meters
 - 100 km in meters
 - 100 km m
@@ -182,7 +216,7 @@ You can write your query using natural language or just a few characters. Either
 - 10years to seconds
 - 10 years hr
 - 1 year to sec
-- 1hr secods
+- 1hr seconds
 - 1hr s
 - 10 days hr
 - 10 días a horas (use your own language)
@@ -194,18 +228,13 @@ If you don't remember the unit abbreviation, simply type the name of the unit. F
 <img src="/assets/gifts/units-v3.gif?raw=true">
 </p>
 
-### Unit Modifiers
+### Unit modifiers
 
-When a result is displayed you can use action modifiers to copy the value in different formats:
+- **Return** copies the formatted number.
+- **Command + Return** copies a plain number.
+- **Option + Return** copies the result with its unit. A second result can show a split value such as `5 ft, 6 in`.
 
-- **Return**
-   Press Return to copy the value with format, for example 2,376.54
-- **Command + Return**
-   Press Command + Return to copy the value without formatting, for example 2376.54
-- **Option + Return**
-   Press Option + Return to copy the value of a single unit, for example 23.76
-
-Here is a list of all available units and their names just to make this README even longer.
+Unit conversions use a 365-day year and a month of one twelfth of a year. Use the `time` keyword for calendar arithmetic. The symbol `h` means hours with time units and hands with length units.
 
 #### Available Length Units
 
@@ -215,7 +244,7 @@ m       | Meter
 km      | Kilometer
 dm      | Decimeter
 cm      | Centimeter
-mm      | Milimeter
+mm      | Millimeter
 μm      | Micrometer
 nm      | Nanometer
 pm      | Picometer
@@ -236,17 +265,18 @@ Unit    | Unit Name
 m2      | Square Meter
 km2     | Square Kilometer
 cm2     | Square Centimeter
-mm2     | Square Milimeter
+mm2     | Square Millimeter
 ft2     | Square Foot
 mi2     | Square Mile
 ha      | Hectare
+ac      | Acre
 
 #### Available Volume Units
 
 Unit    | Unit Name
 ------  | -----------
 l       | Litre
-ml      | Mililitre
+ml      | Millilitre
 m3      | Cubic Meter
 kl      | kilolitre
 hl      | hectolitre
@@ -255,15 +285,24 @@ pt      | Pint (US Pint)
 ukpt    | Pint (UK Pint)
 gal     | Gallon (US Gallon)
 ukgal   | Gallon (UK Gallon)
-floz    | Fluid ounce
+floz    | US fluid ounce
+dm3     | Cubic decimeter
+cm3     | Cubic centimeter
+yd3     | Cubic yard
+ft3     | Cubic foot
+in3     | Cubic inch
+uspt    | US pint
+usgal   | US gallon
+usqt    | US quart
+ukqt    | Imperial quart
 
 #### Available Weight Units
 
 Unit    | Unit Name
 ------  | -----------
 kg      | Kilogram
-gl      | Gram
-mg      | Miligram
+g       | Gram
+mg      | Milligram
 N       | Newton
 st      | Stone
 lb      | Pound
@@ -280,6 +319,7 @@ mps     | Meters Per Second
 kph     | Kilometers Per Hour
 mph     | Miles Per Hour
 fps     | Feet Per Second
+knot    | Knot
 
 #### Available Rotation Units
 
@@ -301,10 +341,11 @@ f       | Fahrenheit
 Unit    | Unit Name
 ------  | -----------
 pa      | Pascal
+hpa     | Hectopascal
 kpa     | Kilopascal
 mpa     | Megapascal
 bar     | Bar
-mbar    | Milibar
+mbar    | Millibar
 psi     | Pound-force Per Square Inch
 
 #### Available Time Units
@@ -318,7 +359,7 @@ week    | Week
 day     | Day
 hr      | Hour
 min     | Minute
-ms      | Milisecond
+ms      | Millisecond
 μs      | Microsecond
 ns      | Nanosecond
 
@@ -330,18 +371,23 @@ j       | Joule
 kj      | Kilojoule
 mj      | Megajoule
 cal     | Calorie
+kcal    | Kilocalorie
 Nm      | Newton Meter
 ftlb    | Foot Pound
 whr     | Watt Hour
 kwhr    | Kilowatt Hour
 mwhr    | Megawatt Hour
 mev     | Mega Electron Volt
+w       | Watt
+kw      | Kilowatt
+ps      | Metric horsepower
+hp      | Mechanical horsepower
 
 ## Data Storage
 
 You can write your query using natural language or just a few characters. Either way works!
 
-```sql
+```text
 - 100 gigabytes in megabytes
 - 100 gigas in megas
 - 100 Mebibytes in Kibibytes
@@ -357,13 +403,11 @@ You can write your query using natural language or just a few characters. Either
 <img src="/assets/gifts/datastorage-v3.gif?raw=true">
 </p>
 
-Please note, this workflow follows the __IEC Standard (International Electrotechnical Commission)__ as it had been adopted by the IEEE, EU, and NIST. That means that if you type `1MB in KB` you will get `1000 KB` but if you type `1MiB in KiB` you will get `1024 KB`, you can read more about it here [Multiple-byte_units](https://en.wikipedia.org/wiki/Byte#Multiple-byte_units)
-
-Do you prefer **1 MB = 1024 KB**? No problem, you can configure it using the Configure Workflow window.
+By default `1 MB to kB` gives `1,000 kB` and `1 MiB to KiB` gives `1,024 KiB`. **Binary Mode** also makes `1 MB` equal to `1,024 kB`. Enter `bit` or `bits` for bits. Both `b` and `B` mean bytes.
 
 ### Data Storage Modifiers
 
-When a result is displayed you can use action modifiers to copy the value in different formats:
+Use these shortcuts to copy a result.
 
 - **Return**
    Press Return to copy the value with format, for example 2,376.54
@@ -395,7 +439,7 @@ YiB      | Yobibyte
 
 ## Percentages
 
-You can easily calculate percentages. For example:
+Use `%` to calculate a portion, adjust an amount or compare two numbers.
 
 ```sh
 - 40 as a % of 50  // 40 is 80% of 50
@@ -421,7 +465,7 @@ Translations and natural language can also be used
 
 Open Alfred, type `12px` and you'll see the value converted to em, rem and pt. It's that simple. Check the examples below.
 
-```sql
+```text
 - 12px
 - 12px to em
 - 2 rem
@@ -430,19 +474,63 @@ Open Alfred, type `12px` and you'll see the value converted to em, rem and pt. I
 
 # use a custom px base or configure it in the workflow
 - 12px in em base 17px
+- 12px in em base 20
+- 12px in em base 1,000px
 ```
+
+## Color
+
+Use `color #09f` to show all other formats, or request one with `color #09f to rgb`. Supported formats include 3/4/6/8-digit HEX, RGB(A), HSL(A), HWB, HSV/HSB, CMYK, YUV, XYZ and CIELAB. XYZ and Lab use D65. Alpha is preserved, including fully transparent colors. For example, `color rgba(255,0,0,0.5) to hex` produces `#ff000080`.
+
+## Text length
+
+Type `len` or `count`, a space, then the text. Alfred shows the input with the number underneath. **Return copies and pastes the number into the active app.** Both commands work offline.
+
+| Input | `len` · UTF-8 bytes | `count` · Unicode code points |
+| --- | ---: | ---: |
+| `hello, world` | 12 | 12 |
+| `你好, 世界` | 14 | 6 |
+| `👩‍💻` | 11 | 3 |
+
+The workflow measures the text Alfred sends, including spaces and line breaks. It keeps full-width characters and combining marks intact. A single visible emoji may contain several code points.
+
+The commands follow [Alfred Strlen](https://github.com/crispgm/alfred-strlen) by David Zhang (MIT). They run in PHP. If the original workflow is also enabled, disable its duplicate keywords so each query has one result.
 
 ## Time
 
-Given its less frequently used, time conversions require the use of the keyword **time**.
+Use `time` for calendar calculations. Enter a Unix timestamp in seconds. The workflow interprets 12- and 13-digit timestamps as milliseconds. Workdays count Monday through Friday. Ambiguous slash dates are interpreted as month/day/year. Use `YYYY-MM-DD` for an unambiguous date.
 
-```sql
+Include the unit when adding time, as in `time +15 mins`. For a clock, use `time GMT+8` or `time +08:00`. If a short timestamp and subtraction look like a month and day, separate them with spaces, as in `time 12 - 31 days`.
+
+After a date, `-5` means UTC−5. The subtitle shows the input and display offsets. Use `-5 days` to subtract five days. For weekdays, `time 2024-03-01 GMT+8 Monday 09:00` and `time 2024-03-01 Monday 09:00 GMT+8` both give March 4 at 01:00 in UTC.
+
+The clock can come before or after the weekday. For example, `time 2024-03-01 1200 Monday` and `time 2024-03-01 Monday 12:00` both give March 4 at noon. You can also use `3pm next Monday` or `2024-03-01T09:00:00Z Mon`.
+
+Without a clock, `+100 Monday` counts Mondays. With a clock, a three-digit offset before a singular weekday specifies the time zone, as in `09:00 +530 Monday` for UTC+05:30. Use `+100 Mondays` or `+ 100 Monday` for an explicit count and `+0100` or `UTC+01:00` for an explicit zone.
+
+Use `v` for milliseconds or `u` for microseconds in the date format. With `Y-m-d H:i:s.v` and UTC selected, `time 1577836800123` shows `2020-01-01 00:00:00.123`.
+
+Signed offsets run from left to right. Adding or subtracting months and years keeps the day of the month when possible. Otherwise the date falls on the last valid day. For example, `time 2024-01-31 + 1 month + 1 day` moves to February 29 and then March 1. In Chinese, `时间 2024年3月1日 - 3月` subtracts three months. Use `到` or `至` for date ranges.
+
+The clock and time zone can follow the offsets. Both `时间 2024年1月31日加1个月上午9点` and `時間 2024年1月31日上午9點加1個月` return February 29 at 09:00. Use `time 2024-01-31 + 1 month 09:00 America/New_York` to calculate in New York and show the result in your configured zone. For a fixed offset, `GMT+8`, `UTC+08:00` and `+08:00` are equivalent.
+
+```text
 # converts the timestamp to a regular date
 - time 1577836800
 
 # gives you the time from now plus 15 days
 - time +15 days
 - time now plus 3 days
+- time +1 hr - 15 mins +30 secs
+
+# a fortnight is two calendar weeks
+- time 2024-03-01 +1 fortnight
+
+# the second Monday on or after March 1, with the clock time preserved
+- time 2024-03-01 12:00 +2 monday
+
+# add one month, then find the second Monday on or after April 1
+- time 2024-03-01 +1 month 12:00+2 monday
 
 # gives you the time from now plus 3 working days
 - time today + 3 workdays
@@ -476,40 +564,33 @@ Given its less frequently used, time conversions require the use of the keyword 
 
 # calculate the difference between two dates
 - time 25 December, 2021 - 31 December, 2021
-- time 31-11-2019 - 21-11-2019
-- time 11/31/2019 - 11/21/2019
+- time 30-11-2019 - 21-11-2019
+- time 11/30/2019 - 11/21/2019
 ```
 
 <p align="center">
 <img src="/assets/gifts/time-v3.gif?raw=true">
 </p>
 
-### Time Options
+### Time options
 
-The following options are available.  Simply launch Alfred, type `ca` and select any of the options below. [View the configuration section for more info](#configuration).
+Choose the display time zone in **Configure Workflow** or keep the system default. Enter a zone alone, such as `time America/New_York` or `time GMT+8`, to see its local clock. The Unix timestamp stays the same.
 
-- **Set base timezone** Base time zone used to calculate dates in your time zone, search and select your zone from the list and press Return to save it.
-- **Add date format** Configure a new date format so the date is displayed the way you want, for example **j F, Y, g:i:s a** ([more information about available values for date](https://www.php.net/manual/en/function.date.php))
+For calculations, the input zone determines the local date and time. For example, `time tomorrow 09:30 America/New_York` uses tomorrow in New York and shows the result in your configured zone. `time seconds until now UTC` returns zero in every zone. Across a daylight saving change, `+ 1 day` keeps the local clock time while `+ 24 hours` measures elapsed time.
+
+Separate multiple [PHP date formats](https://www.php.net/manual/en/datetime.format.php) with a pipe, e.g. `Y-m-d H:i:s | j F Y`. The default Chinese date format is `Y年n月j日 H:i:s`.
 
 ## VAT (Value Added Tax)
 
-With this you can calculate the VAT for a given amount. Like time, VAT is also triggered with a keyword. By default, the keyword is "vat" but you can change the keyword in the workflow.
+Set the percentage in **Configure Workflow**. An empty field uses 16%. A zero rate is valid. Enter the percentage without grouping separators, e.g. `7.5%` or `7,5%`. For three fractional digits, use the configured decimal separator to avoid ambiguity. With the default rate, `vat of 400` gives three results.
+
+- `64` is the tax on 400.
+- `464` is the total after adding tax, also available with `400 + vat`.
+- `344.82758621` is the pre-tax amount when 400 already includes tax. Use `400 - vat` to calculate it directly.
 
 <p align="center">
 <img src="/assets/gifts/vat-v3.gif?raw=true">
 </p>
-
-Given the following query
-
-```sh
-vat of 400 (with a 16% VAT configured, a percentage you can configure)
-```
-
-Calculate Anything will provide the following conversions:
-
-- VAT of 400 = 64 (the VAT amount)
-- 400 plus VAT = 464 (the Amount plus VAT)
-- 400 minus VAT = 344.82 (the Amount minus VAT, useful if you have a final amount and want to know the VAT applied)
 
 ## Languages
 
@@ -520,73 +601,37 @@ Language   | Code
 English    | en_EN
 Spanish    | es_ES
 Swedish    | sv_SE
+简体中文   | zh_CN
+繁體中文   | zh_TW
 
-To create your own translation, just follow these steps:
-
-1. Copy and paste `/lang/en_EN.php` and `/lang/en_EN-keys.php` into the same folder
-2. Change the name of the pasted files to your country lang code, for example `ru_RU.php` and `ru_RU-keys.php`
-3. Open and translate `ru_RU.php`
-4. Open and modify `ru_RU-keys.php`. __Read more about this file in the section Keywords__.
-5. Share it with the world -- and me! (I welcome pull requests or links to services like pastebin.com)
+To add a language, copy `lang/en_EN.php` and `lang/en_EN-keys.php` to the new locale name. Translate the values and change the code and name. Add the locale to the language menu in `info.plist` and rebuild the workflow. Missing messages and keywords use English defaults.
 
 ## Keywords
 
-Keywords are words that can be used when writing a query in natural language. For example, by default, the keyword "ounces" will be converted to "oz", "kilometers" will be converted to "km" and "dollars" will be converted to "USD". Keywords allow the user to type in a more natural way and in their own language.
-
-```rb
-'units' => [
-    'hours' => 'hr',
-    'hour' => 'hr',
-    'kilometers' => 'km',
-    'ounces' => 'oz',
-    'ounce' => 'oz',
-    'hakunamatata' => 'year',  // try adding this
-    ...
-],
-
-If the user the types:
-1 hakunamatata to months, the result will be 12
-
-```
-
-There is no limit to the keywords that you can add.
-
-## **Stop Words**
-
-Stop words are words that can be used in the query when using natural language, for example `100km to cm`. Here the stop word is "to".
-
-Stop words are useful for two things:
-
-1. Allow the user to write more naturally and in their own language (e.g 100 dolares a mxn) "a" is the stop word
-2. Check if the query has to be processed
-
-For example:
-
-`100km equals meters`
-
-If the word "equals" is not registered in the `stop_words` array then it won't be processed. After processing, stop words are removed so `100km to cm` is understood as `100km cm`.
-
-You can modify stop words in the same keys file, for example `/lang/en_EN-keys.php`.
-
-```html
-'units' => [
-    'hours' => 'hr',
-    'hour' => 'hr',
-
-    'stop_words' => ['to', '=']
-    ...
-],
-
-```
-
-## Performance
-
-For currency, percentage and unit conversions, Calculate Anything will only process the query if it begins with a digit and has at least 3 characters. Time and VAT conversions need a keyword because they are not often used.
+The `lang/*-keys.php` files map words to symbols. For example, `'ounces' => 'oz'` lets `100 ounces to kg` use the same conversion as `100oz kg`. The `stop_words` lists define separators such as `to`, `in` and `=`. Chinese separators can join words directly, as in `1公里等于多少米`.
 
 ## Deleting cache
 
-The workflow stores information about currency and cryptocurrency rates, to clear the cache open alfred and type `_caclear`
+Type `_caclear` in Alfred to clear the workflow’s cached rates. The next exchange query fetches fresh quotes.
+
+## Development
+
+Run from the repository root. The regression tests use temporary data and offline API fixtures. The package test extracts the archive and runs its configured shell commands.
+
+```sh
+php process.php '' '100km to m'
+language=zh_TW php process.php time '明天下午3點半'
+php tests/run.php
+python3 scripts/package.py
+python3 tests/alfred.py dist/Calculate-Anything-4.3.3.alfredworkflow
+```
+
+Pass one or more PHP binary paths after the archive to verify other versions. The original `$query` and `$action` PHP include interface is still supported. The numeric Script Filter uses [Alfred’s multiple keywords](https://www.alfredapp.com/help/workflows/advanced/keywords/) to pass the matched prefix in `alfred_workflow_keyword`. The package tests simulate that environment, including full-width digits.
+
+### Refreshing the offline catalogue
+
+Download the [CoinMarketCap ID map](https://coinmarketcap.com/api/documentation/pro-api-reference/cryptocurrency) with `listing_status=active&sort=id&limit=5000`. Start at `start=1` and increment by 5,000 until the first short page. Keep the API responses outside the workflow. Run `python3 scripts/update_crypto.py page1.json page5001.json` with all pages in order. Review changed defaults, update the documented counts and run the tests before packaging. The first entry per case-insensitive ticker is the default, based on rank at refresh time with explicit exceptions in the script.
 
 ## Changelog
 
-The Changelog is available [here](https://github.com/biati-digital/alfred-calculate-anything/blob/master/CHANGELOG.md).
+See [CHANGELOG.md](CHANGELOG.md).

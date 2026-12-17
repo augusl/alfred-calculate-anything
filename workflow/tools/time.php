@@ -2,502 +2,618 @@
 
 namespace Workflow\Tools;
 
+use DateInterval;
+use DateTimeImmutable;
 use DateTimeZone;
-use Jenssegers\Date\Date;
-use Workflow\CalculateAnything as CalculateAnything;
+use ValueError;
 
-class Time extends CalculateAnything implements CalculatorInterface
+class Time extends Calculator
 {
-    private $query;
-    private $lang;
-    private $keywords;
-    private $timezone;
-    private $display_formats;
-    private $display_language;
+    protected const SECTION = 'time';
+    private const DURATION = '(?:year|month|fortnight|week|weekday|day|hour|minute|second|millisecond|microsecond)s?';
+    private const DAY_NAME = '(?:mon|tue|wed|thu|fri|sat|sun|monday|tuesday|wednesday|thursday|friday|saturday|sunday)';
+    private const RELATIVE_DAY = '(?:today|tomorrow|yesterday)';
+    private const NUMERIC_DATE = '\d{1,4}-\d{1,2}-\d{1,4}';
+    private const OFFSET_UNIT = '(?:' . self::DURATION . '|' . self::DAY_NAME . 's?)';
+    private const QUANTITY = '\d+ *' . self::OFFSET_UNIT . '\b';
+    private const CHINESE_UNIT = '(?:工作日|小时|小時|分钟|分鐘|天|日|星期|周|週|月|年|毫秒|微秒|秒)';
+    private const ZONE_OFFSET = '[+-](?:[01]?\d|2[0-3])(?::?[0-5]\d)?';
+    private DateTimeZone $zone;
+    private DateTimeImmutable $now;
 
-    /**
-     * Construct
-     */
-    public function __construct($query)
+    private function timezone(): DateTimeZone
     {
-        $this->query = (!empty($query) ? $query : 'now');
-        if ($this->isTimestamp($this->query)) {
-            $this->query = (int) $this->query;
+        $timezone = $this->workflow->getSetting('time_zone');
+        if (!$timezone || $timezone === 'none') {
+            $local = is_link('/etc/localtime') ? readlink('/etc/localtime') : '';
+            $timezone = str_contains($local, '/zoneinfo/')
+                ? explode('/zoneinfo/', $local, 2)[1]
+                : date_default_timezone_get();
         }
-
-        $this->lang = $this->getTranslation('time');
-        $this->keywords = $this->getKeywords('time');
-        $this->timezone = $this->getSetting('time_zone', 'America/Los_Angeles');
-        $this->display_formats = $this->getSetting('time_format', ['F jS, Y, g:i:s a']);
-        $this->display_language = $this->getSetting('language', 'en_EN');
+        return new DateTimeZone(is_string($timezone) ? $timezone : '');
     }
 
-
-    /**
-     * shouldProcess
-     *
-     * @param string $query
-     * @param integer $strlenght
-     * @return bool
-     */
-    public function shouldProcess(int $strlenght = 0)
+    public function processQuery(?DateTimeImmutable $now = null): array
     {
-        if ($strlenght >= 3) {
-            return true;
+        try {
+            $this->zone = $this->timezone();
+        } catch (\DateException | \ValueError) {
+            return $this->invalid($this->lang['invalid_timezone']);
         }
-        return false;
-    }
-
-
-    /**
-     * Process query
-     *
-     * @return string|array
-     */
-    public function processQuery()
-    {
-        Date::setLocale($this->display_language);
-
-        if (!$this->shouldProcess(strlen($this->query))) {
-            return false;
-        }
-
-        // From user lang to en_us so time conversion
-        // is able to understand some words
-        $query = $this->translateDate($this->query);
-        $data = $this->extractQueryData($query);
-
-        return $this->output($data);
-    }
-
-
-    /**
-     * Output
-     * build the output the way
-     * it should be displayed by Alfred
-     *
-     * @param array $result
-     * @return array
-     */
-    public function output($processed)
-    {
-        $strings = $this->lang;
-        $items = [];
-
-        if (!$processed) {
-            $items[] = [
-                'title' => '...',
-                'subtitle' => $strings['notvalid_subtitle'],
-                'valid' => false,
-            ];
-            return $items;
-        }
-
-        $instance = (isset($processed['instance']) ? $processed['instance'] : false);
-
-        if (!$instance) {
-            $items[] = [
-                'title' => $processed['title'],
-                'subtitle' => $processed['subtitle'],
-                'arg' => $processed['val'],
-            ];
-            return $items;
-        }
-
-
-        foreach ($this->display_formats as $format) {
-            $format = trim($format);
-            $date = $instance->format($format);
-            $items[] = [
-                'title' => $date,
-                'subtitle' => sprintf($strings['format_subtitle'], $format),
-                'arg' => $date
-            ];
-        }
-
-        if ($this->query !== 'now') {
-            $now = Date::now();
-            if ($now > $instance) {
-                $count = $instance->ago();
-            } else {
-                $count = $instance->timespan($now);
+        $this->now = $now?->setTimezone($this->zone) ?? new DateTimeImmutable('now', $this->zone);
+        try {
+            if (strlen($this->query) > 512) {
+                return $this->invalid($this->lang['notvalid_subtitle']);
             }
-
-            $items[] = [
-                'title' => $count,
-                'subtitle' => "Timespan",
-                'arg' => $count,
-            ];
-        }
-
-        $items[] = [
-            'title' => $instance->getTimestamp(),
-            'subtitle' => "Timestamp",
-            'arg' => $instance->getTimestamp()
-        ];
-
-        return $items;
-    }
-
-
-
-    /**
-     * Extract query data
-     * extract the values from and to
-     * from the query typed by the user
-     * it returns from, to and amount
-     */
-    private function extractQueryData($query)
-    {
-        $data = [];
-        $strings = $this->lang;
-
-        // handle two dates like: 25 December, 2019 - 31 December, 2019
-        if (strpos($query, ' - ') !== false) {
-            $data = str_replace(' - ', '|', $query);
-            $data = explode('|', $data);
-            $data = array_filter($data);
-
-            if (count($data) == 2) {
-                $time1 = $this->getDate(trim($data[0]));
-                $time2 = $this->getDate(trim($data[1]));
-                $subtitle = sprintf($strings['difference_subtitle'], $time1, $time2);
-
-                if ($time1 && $time2) {
-                    return [
-                        'title' => $time1->timespan($time2),
-                        'val' => $time1->timespan($time2),
-                        'subtitle' => $subtitle,
-                    ];
+            if ($this->chinese()) {
+                $interval = $this->chineseInterval($this->query);
+                if ($interval !== null) {
+                    return $interval;
                 }
-
-                return false;
             }
-        }
-
-        // Handle Until
-        if ($until = $this->dateIsUntill($query)) {
-            $utime = $until['time'];
-            $get_tr = $until['get'];
-            $check = $this->timesDifference('now', $utime, $until['get']);
-            $title = $check . ' ' . $get_tr;
-            $subtitle = sprintf($strings['until_subtitle'], $get_tr, $utime);
-
-            $title = str_replace(
-                array_keys($strings),
-                array_values($strings),
-                $title
-            );
-
-            $subtitle = str_replace(
-                array_keys($strings),
-                array_values($strings),
-                $subtitle
-            );
-
-            if ($check) {
-                return [
-                    'title' => $title,
-                    'val' => $check,
-                    'subtitle' => $subtitle,
-                ];
+            $query = $this->translateDate($this->query);
+            if (preg_match('/^(days?|hours?|minutes?|seconds?|milliseconds?|microseconds?) until (.+)$/D', $query, $match)) {
+                return $this->until(rtrim($match[1], 's'), $match[2]);
             }
-
-            return false;
-        }
-
-        // Handle End of
-        if ($endof = $this->dateIsEndOf($query)) {
-            $end = $this->getDate($endof);
-            if ($end) {
-                return [
-                    'instance' => $end
-                ];
+            // A minus before a quantity is an offset, even when more offsets follow it.
+            if (preg_match('/^(.+) - (?!' . self::QUANTITY . ')(.+)$/D', $query, $match)) {
+                return $this->difference($this->date($match[1]), $this->date($match[2]));
             }
-
-            return false;
+            return $this->output($this->date($query), $query);
+        } catch (\DateException | \DateRangeError | \ValueError) {
+            return $this->invalid($this->lang['notvalid_subtitle']);
         }
-
-        // Handle Start of
-        if ($startof = $this->dateIsStartOf($query)) {
-            $start = $this->getDate($startof);
-            if ($start) {
-                return [
-                    'instance' => $start
-                ];
-            }
-
-            return false;
-        } elseif ($this->isTimestamp($query)) {
-            $query = (int) $query;
-        }
-
-        $processed = $this->getDate($query);
-        if ($processed) {
-            return [
-                'instance' => $processed
-            ];
-        }
-
-        return false;
     }
 
-
-    /**
-     * Translate on begin
-     * given a query like
-     * +30 días
-     * it need to be converted to
-     * +30 days so the code can understand it
-     *
-     * @param string $query
-     * @return string
-     */
-    public function translateDate($query)
+    private function date(string $text): DateTimeImmutable
     {
-        $query = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $query);
-        $strs = $this->lang;
-
-        if ($query == 'time') {
-            return 'now';
+        [$base, $offsets] = $this->splitOffsets($this->prepareDateInput($text));
+        $date = $this->baseDate($base);
+        foreach ($offsets as [$amount, $unit]) {
+            $date = $this->shift($date, $amount, $unit);
         }
+        return $date;
+    }
 
-        if (is_numeric($query) || empty($strs)) {
-            return $query;
+    private function hasClock(string $text): bool
+    {
+        // PHP supplies midnight for "today" even when no clock was entered.
+        return date_parse(preg_replace('/\b' . self::RELATIVE_DAY . '\b/', '', $text))['hour'] !== false;
+    }
+
+    private function splitOffsets(string $text): array
+    {
+        // Keep dates and zones intact before a weekday. In "12:00+2 Monday" the
+        // sign belongs to the calculation, so it must keep its place in the chain.
+        $calendar = '(?<!\S)(?:' . self::NUMERIC_DATE . '|\d{4}-\d{1,2})';
+        // A clock can carry a short offset ("09:00 +530 Monday"). Without a
+        // clock "+100 Monday" counts Mondays, while "+0100" is always a zone.
+        $compact = preg_match('/[+-]\d{3} /', $text) && $this->hasClock($text)
+            ? '\d{3,4}' : '\d{4}|0\d{2}';
+        $zone = '(?:gmt|utc)[+-]\d+(?::\d+)?|[+-](?:' . $compact . '|\d+:\d+)';
+        $literal = '(?:' . $calendar . '|' . $zone . ')(?= +' . self::DAY_NAME . '\b)';
+        $units = self::OFFSET_UNIT . '\b';
+        if ($this->chinese()) {
+            $units .= '|[个個]? *' . self::CHINESE_UNIT;
         }
+        $pattern = '/' . $literal . '|([+-]) *(\d+) *(' . $units . ')/u';
+        $offsets = [];
+        $base = preg_replace_callback($pattern, static function ($shift) use (&$offsets) {
+            if (!isset($shift[1])) {
+                $token = $shift[0];
+                return str_contains('+-', $token[0]) ? self::fixedOffset($token) : $token;
+            }
+            $offsets[] = [(int) ($shift[1] . $shift[2]), rtrim($shift[3], 's')];
+            return ' ';
+        }, $text);
+        return [trim(preg_replace('/ +/', ' ', $base)), $offsets];
+    }
 
-        $query = mb_strtolower($query, 'UTF-8');
-        $keys = $this->keywords;
-        foreach ($keys as $k => $value) {
-            if (is_array($value)) {
+    private function prepareDateInput(string $text): string
+    {
+        // A bare "+15" is still awaiting a unit. Use GMT+15 or +15:00 for a clock.
+        if (preg_match('/^\+\d+$/D', $text)) {
+            throw new ValueError('Missing date offset unit');
+        }
+        // Keep "12 - 31 days" available for arithmetic on short Unix timestamps.
+        if (preg_match('/^(\d{1,2})-(\d{1,2}) *' . self::DURATION . '\b/', $text, $parts)) {
+            $first = (int) $parts[1];
+            $second = (int) $parts[2];
+            if (checkdate($first, $second, 2000) || checkdate($second, $first, 2000)) {
+                throw new ValueError('Ambiguous month and day');
+            }
+        }
+        // A four-digit field can also finish a date or give the clock in "2024-03-31 1200-1 hour".
+        $pattern = '/(?<!\S)\d{4}-\d+(?:-\d+)? *(' . self::OFFSET_UNIT . ')\b/';
+        if (preg_match($pattern, $text, $match, PREG_OFFSET_CAPTURE)) {
+            $start = $match[0][1];
+            if (date_parse(substr($text, 0, $start))['month'] !== false) {
+                return substr_replace($text, ' ', $start + 4, 0);
+            }
+            if (preg_match('/^' . self::DURATION . '$/D', $match[1][0])) {
+                throw new ValueError('Missing date offset');
+            }
+        }
+        return $text;
+    }
+
+    private function baseDate(string $text): DateTimeImmutable
+    {
+        if (preg_match('/^-?\d+$/D', $text)) {
+            return $this->timestamp($text);
+        }
+        [$text, $zone] = $this->splitZone($text);
+        $base = $this->now->setTimezone($zone ?? $this->zone);
+        if ($text === '' || $text === 'now') {
+            return $base;
+        }
+        $text = $this->normalizeDate($text, $base);
+        $parts = date_parse($text);
+        if ($zone && ($parts['is_localtime'] || preg_match('/(?<!\S)' . self::ZONE_OFFSET . '(?!\S)/', $text))) {
+            throw new ValueError('Multiple time zones');
+        }
+        $date = $this->parseDate($text, $base, $parts);
+        if (DateTimeImmutable::getLastErrors() !== false || abs($date->getOffset()) >= 86400) {
+            throw new ValueError('Invalid calendar date');
+        }
+        return $date;
+    }
+
+    private function parseDate(string $text, DateTimeImmutable $base, array $parts): DateTimeImmutable
+    {
+        // PHP silently carries the minutes of compact offsets such as +060 into the hour.
+        if (($parts['zone_type'] ?? null) === 1 && preg_match('/[+-]\d[6-9]\d(?!\S)/', $text)) {
+            throw new ValueError('Invalid time zone minutes');
+        }
+        if ($parts['year'] !== false) {
+            return new DateTimeImmutable($text, $base->getTimezone());
+        }
+        // PHP fills missing fields before applying an inline offset or abbreviation.
+        // Resolve clocks and relative dates from the same instant in the input zone.
+        if ($parts['is_localtime']) {
+            $zone = (new DateTimeImmutable($text))->getTimezone();
+            $base = $base->setTimezone($zone);
+        }
+        if ($parts['month'] !== false && $parts['hour'] === false) {
+            $base = $base->setTime(0, 0);
+        }
+        return $base->modify($text);
+    }
+
+    private function shift(DateTimeImmutable $base, int $amount, string $unit): DateTimeImmutable
+    {
+        // PHP can silently parse a longer quantity as a date followed by a smaller offset.
+        if (abs($amount) > 9_999_999_999_999) {
+            throw new ValueError('Date offset out of range');
+        }
+        if ($amount === 0) {
+            return $base;
+        }
+        $result = match ($unit) {
+            'year', 'month' => $this->shiftCalendar($base, $amount, $unit),
+            'hour', 'minute', 'second', 'millisecond', 'microsecond' => $this->shiftClock($base, $amount, $unit),
+            default => $base->modify("$amount $unit"),
+        };
+        // PHP counts today as the first occurrence of its own weekday.
+        if ($amount === 1 && $result == $base && preg_match('/^' . self::DAY_NAME . '$/D', $unit)) {
+            return $base;
+        }
+        if (DateTimeImmutable::getLastErrors() !== false || ($result <=> $base) !== ($amount <=> 0)) {
+            throw new ValueError('Date shift overflow');
+        }
+        return $result;
+    }
+
+    /** Measure elapsed time even across skipped or repeated local hours. */
+    private function shiftClock(DateTimeImmutable $base, int $amount, string $unit): DateTimeImmutable
+    {
+        if ($unit === 'millisecond' || $unit === 'microsecond') {
+            // ISO intervals accept whole seconds. Keep smaller units exact in UTC.
+            $utc = $base->setTimezone(new DateTimeZone('UTC'));
+            return $utc->modify("$amount $unit")->setTimezone($base->getTimezone());
+        }
+        $duration = new DateInterval('PT' . abs($amount) . strtoupper($unit[0]));
+        return $amount < 0 ? $base->sub($duration) : $base->add($duration);
+    }
+
+    /** Shift from day one so PHP cannot roll a short month into the following month. */
+    private function shiftCalendar(DateTimeImmutable $base, int $amount, string $unit): DateTimeImmutable
+    {
+        if (abs($amount) > 120000) {
+            throw new ValueError('Calendar offset out of range');
+        }
+        $months = $amount * ($unit === 'year' ? 12 : 1);
+        $year = (int) $base->format('Y');
+        $month = (int) $base->format('n');
+        $target = $base->setDate($year, $month + $months, 1);
+        $day = min((int) $base->format('j'), (int) $target->format('t'));
+        return $base->setDate($year, $month + $months, $day);
+    }
+
+    /** Separate the zone from the clock before PHP can read "+0800 Monday" as 800 Mondays. */
+    private static function fixedOffset(string $offset): string
+    {
+        if (!preg_match('/^' . self::ZONE_OFFSET . '$/D', $offset)) {
+            throw new ValueError('Invalid time zone offset');
+        }
+        return ' ' . $offset;
+    }
+
+    /** PHP accepts more IANA identifiers as DateTimeZone objects than in a date string. */
+    private function splitZone(string $text): array
+    {
+        // Keep names such as Etc/GMT+8 intact.
+        $text = preg_replace_callback(
+            '~(?<![a-z/])(?:gmt|utc) *([+-]\d+(?::\d+)?)(?!\S)~',
+            static fn($match) => self::fixedOffset($match[1]),
+            $text
+        );
+        static $zones;
+        if ($zones === null) {
+            $names = DateTimeZone::listIdentifiers(DateTimeZone::ALL_WITH_BC);
+            $zones = array_combine(array_map('strtolower', $names), $names);
+        }
+        $words = preg_split('/ +/', trim($text));
+        foreach ($words as $index => $word) {
+            $name = $zones[$word] ?? null;
+            if ($name !== null || preg_match('/^' . self::ZONE_OFFSET . '$/D', $word)) {
+                unset($words[$index]);
+                return [implode(' ', $words), new DateTimeZone($name ?? $word)];
+            }
+        }
+        return [$text, null];
+    }
+
+    private function normalizeDate(string $text, DateTimeImmutable $base): string
+    {
+        if (preg_match('/^(start|end) of (year|\d{4})$/D', $text, $parts)) {
+            $year = $parts[2] === 'year' ? $base->format('Y') : $parts[2];
+            return $year . ($parts[1] === 'start' ? '-01-01 00:00:00' : '-12-31 23:59:59');
+        }
+        // PHP reads a comma before the year as a time in "31 December, 2021".
+        $text = preg_replace('/([a-z]), (?=\d{4}\b)/', '$1 ', $text);
+        if (preg_match('~^(\d{1,2})/(\d{1,2})/(\d{4})(.*)$~D', $text, $parts)) {
+            // Keep PHP's month/day convention for ambiguous slash dates.
+            [$month, $day] = $parts[1] > 12 ? [$parts[2], $parts[1]] : [$parts[1], $parts[2]];
+            $text = sprintf('%04d-%02d-%02d%s', $parts[3], $month, $day, $parts[4]);
+        }
+        $modifier = '(?:next|last|previous|this|first|second|third|fourth|fifth)';
+        $dayPhrase = '(?:(?:' . $modifier . ' )?' . self::DAY_NAME . '|' . self::RELATIVE_DAY . ')\b';
+        // Validate HHMM after a date without turning "1200 seconds" into a clock.
+        if (preg_match('/^' . self::NUMERIC_DATE . ' /', $text)) {
+            $text = preg_replace('/ (\d{2})(\d{2})(?= ' . $dayPhrase . '|$)/D', ' $1:$2', $text);
+        }
+        // PHP resets a preceding clock at a weekday. Keep the whole day phrase together.
+        if (preg_match('/^(.+?) (' . $dayPhrase . '.*)$/D', $text, $parts) && $this->hasClock($parts[1])) {
+            return $parts[2] . ' ' . $parts[1];
+        }
+        return $text;
+    }
+
+    private function timestamp(string $text): DateTimeImmutable
+    {
+        $value = filter_var($text, FILTER_VALIDATE_INT);
+        if ($value === false) {
+            throw new ValueError('Invalid timestamp');
+        }
+        if (in_array(strlen(ltrim($text, '-')), [12, 13], true)) {
+            return (new DateTimeImmutable('@0'))->modify("$value milliseconds")->setTimezone($this->zone);
+        }
+        $date = $this->now->setTimestamp($value);
+        if ($date->getTimestamp() !== $value) {
+            throw new ValueError('Timestamp overflow in local time zone');
+        }
+        return $date;
+    }
+
+    /** Whole words only. Chinese calendar expressions such as 1月1日 are parsed separately. */
+    private function dateAliases(): array
+    {
+        $aliases = [];
+        foreach ($this->lang as $key => $word) {
+            if (preg_match('/^(?:' . self::DURATION . '|january|february|march|april|may|june|july|august|september|october|november|december)$/D', $key)) {
+                $aliases[$word] ??= $key;
+            }
+        }
+        foreach ($this->aliases() as $name => $translation) {
+            if (!is_array($translation)) {
+                $aliases[trim($name)] = $translation;
                 continue;
             }
-            $query = str_replace($k, $value, $query);
+            foreach ($translation as $word) {
+                $aliases[$word] = $name;
+            }
         }
+        if ($this->chinese()) {
+            $aliases = array_filter($aliases, static fn($word) => !preg_match('/\p{Han}/u', $word), ARRAY_FILTER_USE_KEY);
+        }
+        uksort($aliases, static fn($left, $right) => strlen($right) <=> strlen($left));
+        return $aliases;
+    }
 
-        $query = str_replace(
-            array_values($strs),
-            array_keys($strs),
+    public function translateDate(string $query): string
+    {
+        if ($query === '' || $query === 'time') {
+            return 'now';
+        }
+        // Separate "2min减1秒" and resolve aliases before choosing the Chinese calendar year.
+        $chinese = $this->chinese();
+        if ($chinese) {
+            $query = preg_replace('/(?<=\p{Han})(?=\p{Latin})|(?<=\p{Latin})(?=\p{Han})/u', ' ', $query);
+        }
+        $aliases = $this->dateAliases();
+        $words = $this->wordPattern(array_keys($aliases));
+        $query = preg_replace_callback(
+            '~(?<!\p{L})(' . $words . ')(?!\p{L})~u',
+            static fn($match) => $aliases[$match[1]],
             $query
         );
-
-        return $query;
-    }
-
-
-    /**
-     * Get date instance
-     * return a date instance with
-     * the specified time
-     *
-     * @param string $time
-     * @return object
-     */
-    private function getDate($time = 'now')
-    {
-        $d = false;
-        try {
-            $d = new Date($time, new DateTimeZone($this->timezone));
-        } catch (\Throwable $th) {
-            print_r('Error parsing date: ');
-            print_r($th->getMessage());
+        if ($chinese) {
+            $query = $this->chineseDate($query);
         }
-        return $d;
+        return trim(preg_replace('/\s+/u', ' ', $query));
     }
 
-    /**
-     * Time diffrence
-     * get the time difference between
-     * to dates in the specified format
-     *
-     * @param string $time1
-     * @param string $time2
-     * @param string $format
-     * @return string
-     */
-    public function timesDifference($time1, $time2, $format = 'hours')
+    private function chinese(): bool
     {
-        $time1 = new Date($time1, new DateTimeZone($this->timezone));
-        $time2 = new Date($time2, new DateTimeZone($this->timezone));
+        return str_starts_with($this->workflow->getSetting('language'), 'zh_');
+    }
 
-        if ($format == 'days') {
-            $diff_hours = $time1->diffInHours($time2);
-            if ($diff_hours < 24) {
-                return $diff_hours;
+    /** Resolve countdowns before the same 到 character can split a date range. */
+    private function chineseInterval(string $query): ?array
+    {
+        $unit = '(天|日|小时|小時|分钟|分鐘|毫秒|微秒|秒)';
+        $distance = '(?:距离|距離|距|到)';
+        $remaining = '(?:还剩|還剩|还有|還有|剩下)';
+        $quantity = '(?:多少|几|幾) *' . $unit;
+        if (preg_match("~^$unit *(?:直到|到|至) *(.+)$~uD", $query, $parts)) {
+            return $this->until(rtrim($this->keywords[$parts[1]], 's'), $this->translateDate($parts[2]));
+        }
+        if (preg_match("~^$distance? *([^到至]+?) *$remaining *$quantity$~uD", $query, $parts)
+            || preg_match("~^$distance *(.+?) *$quantity$~uD", $query, $parts)) {
+            return $this->until(rtrim($this->keywords[$parts[2]], 's'), $this->translateDate($parts[1]));
+        }
+        if (!preg_match("~^(?:从|從)? *(.+?) *(?:到|至) *(.+?)(?: *(?:$remaining|有|相差)? *$quantity)?$~uD", $query, $parts)) {
+            return null;
+        }
+        $start = $this->date($this->translateDate($parts[1]));
+        $end = $this->date($this->translateDate($parts[2]));
+        $requested = isset($parts[3]) ? rtrim($this->keywords[$parts[3]], 's') : null;
+        return $this->difference($start, $end, $requested);
+    }
+
+    private function chineseDate(string $query): string
+    {
+        if (preg_match('/^(\d+) *[个個]? *(' . self::CHINESE_UNIT . ') *([前后後])$/uD', $query, $parts)) {
+            return ($parts[3] === '前' ? '-' : '+') . $parts[1] . ' ' . $this->keywords[$parts[2]];
+        }
+        $query = $this->chineseCalendar($query);
+        $aliases = [];
+        foreach ($this->aliases() as $word => $value) {
+            if (is_string($value) && preg_match('/\p{Han}/u', $word)) {
+                $aliases[$word] = " $value ";
             }
-
-            return round($diff_hours / 24);
         }
-        if ($format == 'hours') {
-            return $time1->diffInHours($time2);
-        }
-        if ($format == 'minutes') {
-            return $time1->diffInMinutes($time2);
-        }
-        if ($format == 'seconds') {
-            return $time1->diffInSeconds($time2);
-        }
-        if ($format == 'milliseconds') {
-            return $time1->diffInMilliseconds($time2);
-        }
-        if ($format == 'microseconds') {
-            return $time1->diffInMicroseconds($time2);
-        }
+        return strtr(str_replace(['个', '個'], '', $query), $aliases);
     }
 
-
-    /**
-     * Is timestamp
-     * check if passed query is timestamp
-     *
-     * @param mixed $timestamp
-     * @return boolean
-     */
-    public function isTimestamp($timestamp)
+    private function chineseCalendar(string $query): string
     {
-        if (!is_numeric($timestamp)) {
-            return false;
-        }
-        return ((string) (int) $timestamp === $timestamp)
-            && ($timestamp <= PHP_INT_MAX)
-            && ($timestamp >= ~PHP_INT_MAX);
+        // Resolve 星期一 before looking for a quantity such as "+1 星期".
+        $query = preg_replace_callback('/([上下本這这]?)(?:周|週|星期)([一二三四五六日天])/u', static function ($parts) {
+            $days = ['一' => 'monday', '二' => 'tuesday', '三' => 'wednesday', '四' => 'thursday',
+                '五' => 'friday', '六' => 'saturday', '日' => 'sunday', '天' => 'sunday'];
+            $week = match ($parts[1]) {
+                '上' => 'last week',
+                '下' => 'next week',
+                default => 'this week',
+            };
+            return ' ' . $days[$parts[2]] . ' ' . $week . ' ';
+        }, $query);
+        $query = preg_replace_callback(
+            '/(凌晨|上午|中午|下午|晚上)? *(\d{1,2}) *[点點] *(半|整|\d{1,2}分?)?/u',
+            $this->chineseClock(...),
+            $query
+        );
+        // Use the same input zone for the calendar year and for the calculation.
+        [$base] = $this->splitOffsets($query);
+        [, $zone] = $this->splitZone($base);
+        $year = (int) $this->now->setTimezone($zone ?? $this->zone)->format('Y');
+        $query = strtr($query, ['今年' => "{$year}年", '明年' => ($year + 1) . '年', '去年' => ($year - 1) . '年']);
+        $query = preg_replace('/(\d{4}) *年年?初/u', ' start of $1 ', $query);
+        $query = preg_replace('/(\d{4}) *年年?[末底]/u', ' end of $1 ', $query);
+        $start = '(^|until |(?<=\S) *- *)';
+        $query = preg_replace("~$start(\d{4}) *年(?! *\d+ *月)~u", ' $1 $2-01-01 ', $query);
+        // A clock such as 15:00, 3点 or 3 pm cannot supply the day of the month.
+        $dayPattern = '(\d++)(?! *(?:[点點:.]|[ap]\.?m(?![a-z])))(?: *[日号號])?';
+        return preg_replace_callback(
+            "~$start(?:(\d{4}) *年 *)?(\d+) *月(?: *$dayPattern)?~u",
+            static function ($parts) use ($year) {
+                [, $prefix, $calendarYear, $month] = $parts;
+                // After a minus, only a year or a day makes this a second date.
+                if (trim($prefix) === '-' && $calendarYear === '' && !isset($parts[4])) {
+                    return $parts[0];
+                }
+                $calendarYear = $calendarYear === '' ? $year : (int) $calendarYear;
+                $month = (int) $month;
+                $day = (int) ($parts[4] ?? 1);
+                if (!checkdate($month, $day, $calendarYear)) {
+                    throw new ValueError('Invalid calendar date');
+                }
+                return sprintf(' %s %04d-%02d-%02d ', $prefix, $calendarYear, $month, $day);
+            },
+            $query
+        );
     }
 
-
-    /**
-     * Time Until
-     * check if query ia a until query
-     *
-     * @param string $time
-     * @return mixed
-     */
-    private function dateIsUntill($time)
+    private function chineseClock(array $parts): string
     {
-        $keys = $this->timeKeywordsRegex('until');
-        preg_match('/\w+ ' . $keys . ' .*/i', $time, $matches);
-
-        if (!$matches || empty($matches)) {
-            return false;
-        }
-
-        $time = preg_replace('/ ' . $keys . ' /i', '|', $time);
-        $time = explode('|', $time);
-        $time = array_filter($time);
-
-        $k = (isset($time[0]) && !empty($time[0]) ? $time[0] : false);
-        $date = (isset($time[1]) && !empty($time[1]) ? $time[1] : false);
-        $valid_k = ['days', 'day', 'hours', 'hour', 'minutes', 'minutes', 'seconds', 'second'];
-
-        if (!in_array($k, $valid_k) || !$date) {
-            return false;
-        }
-
-        return ['get' => $k, 'time' => $date];
+        $hour = (int) $parts[2];
+        $minute = $parts[3] ?? 0;
+        $midnight = $parts[1] === '晚上' && $hour === 12;
+        $hour = $midnight ? 0 : $this->chineseHour($parts[1], $hour);
+        $time = sprintf(' %02d:%02d ', $hour, $minute === '半' ? 30 : (int) $minute);
+        return $midnight ? $time . '+1 day ' : $time;
     }
 
-
-    /**
-     * Time end of
-     * check if query ia a until query end
-     *
-     * @param string $time
-     * @return mixed
-     */
-    private function dateIsEndOf($time)
+    private function chineseHour(string $period, int $hour): int
     {
-        $keys = $this->timeKeywordsRegex('end of');
-        preg_match('/^' . $keys . ' .*/i', $time, $matches);
-
-        if (!$matches || empty($matches)) {
-            return false;
-        }
-
-        $time = preg_replace('/^' . $keys . '/i', '', $time);
-        $time = trim($time);
-        if ($time == 'year') {
-            $year = $this->getDate()->format('Y');
-            $time = $year . '-12-31 23:59:59';
-        } elseif (is_numeric($time) && strlen($time) == 4) {
-            $time = $time . '-12-31 23:59:59';
+        $time = match ($period) {
+            '凌晨', '上午' => $hour === 12 ? 0 : $hour,
+            '中午' => $hour === 1 ? 13 : $hour,
+            '下午', '晚上' => $hour > 0 && $hour < 12 ? $hour + 12 : $hour,
+            default => $hour,
+        };
+        $valid = match ($period) {
+            '凌晨' => $time <= 6,
+            '上午' => $time < 12,
+            '中午' => in_array($hour, [11, 12, 1], true),
+            '下午' => $time >= 12 && $time <= 18,
+            '晚上' => $time === 0 || ($time >= 17 && $time <= 23),
+            default => $time <= 23,
+        };
+        if (!$valid) {
+            throw new ValueError('Conflicting time of day');
         }
         return $time;
     }
 
-
-    /**
-     * Time start of
-     * check if query ia a until query start
-     *
-     * @param string $time
-     * @return mixed
-     */
-    private function dateIsStartOf($time)
+    /** PHP promotes integer arithmetic to float on overflow. intdiv requires exact integers. */
+    private function intervalCount(int|float $count): int
     {
-        $keys = $this->timeKeywordsRegex('start of');
-        preg_match('/^' . $keys . ' .*/i', $time, $matches);
-
-        if (!$matches || empty($matches)) {
-            return false;
+        if (!is_int($count)) {
+            throw new ValueError('Time interval outside integer range');
         }
+        return $count;
+    }
 
-        $time = preg_replace('/^' . $keys . '/i', '', $time);
-        $time = trim($time);
-        if ($time == 'year') {
-            $time = 'first day of January this year';
-        } else {
-            if (is_numeric($time) && strlen($time) == 4) {
-                $time = $time . '-01-01';
+    private function countUnits(string $unit, DateTimeImmutable $start, DateTimeImmutable $end): int
+    {
+        $seconds = $this->intervalCount($end->getTimestamp() - $start->getTimestamp());
+        $micros = (int) $end->format('u') - (int) $start->format('u');
+        // Truncate the elapsed interval toward zero, not each timestamp separately.
+        if ($seconds > 0 && $micros < 0) {
+            $seconds--;
+            $micros += 1000000;
+        } elseif ($seconds < 0 && $micros > 0) {
+            $seconds++;
+            $micros -= 1000000;
+        }
+        return match ($unit) {
+            'day' => (int) $start->setTime(0, 0)->diff($end->setTime(0, 0))->format('%r%a'),
+            'hour' => intdiv($seconds, 3600),
+            'minute' => intdiv($seconds, 60),
+            'millisecond' => $this->intervalCount($seconds * 1000 + intdiv($micros, 1000)),
+            'microsecond' => $this->intervalCount($seconds * 1000000 + $micros),
+            default => $seconds,
+        };
+    }
+
+    private function until(string $unit, string $target): array
+    {
+        $date = $this->date($target)->setTimezone($this->zone);
+        $count = $this->countUnits($unit, $this->now, $date);
+        $name = $this->lang[$unit . (abs($count) === 1 ? '' : 's')];
+        return [[
+            'title' => $count . ($this->chinese() ? '' : ' ') . $name,
+            'subtitle' => sprintf($this->lang['until_subtitle'], $name, $date->format('Y-m-d H:i:s')),
+            'arg' => (string) $count,
+        ]];
+    }
+
+    private function difference(DateTimeImmutable $start, DateTimeImmutable $end, ?string $unit = null): array
+    {
+        $start = $start->setTimezone($this->zone);
+        $end = $end->setTimezone($this->zone);
+        $span = $unit === null ? $this->span($start, $end) : abs($this->countUnits($unit, $start, $end)) . $this->lang[$unit];
+        return [[
+            'title' => $span,
+            'arg' => $span,
+            'subtitle' => sprintf($this->lang['difference_subtitle'], $start->format('Y-m-d H:i:s'), $end->format('Y-m-d H:i:s')),
+        ]];
+    }
+
+    private function span(DateTimeImmutable $start, DateTimeImmutable $end): string
+    {
+        $diff = $start->diff($end, true);
+        $values = array_filter([
+            'year' => $diff->y, 'month' => $diff->m, 'day' => $diff->d,
+            'hour' => $diff->h, 'minute' => $diff->i, 'second' => $diff->s,
+        ]);
+        // Show fractions only when the entire interval is shorter than one second.
+        if (!$values && $diff->f > 0) {
+            $micros = (int) $diff->format('%f');
+            $values = $micros % 1000 ? ['microsecond' => $micros] : ['millisecond' => intdiv($micros, 1000)];
+        }
+        $parts = [];
+        $space = $this->chinese() ? '' : ' ';
+        foreach ($values ?: ['second' => 0] as $name => $value) {
+            $parts[] = $value . $space . $this->lang[$name . ($value === 1 ? '' : 's')];
+        }
+        return implode($this->chinese() ? '' : ', ', $parts);
+    }
+
+    private function formats(): array
+    {
+        $default = 'j F, Y, g:i:s a';
+        $configured = $this->workflow->getSetting('time_format', $default);
+        if ($this->chinese() && $configured === $default) {
+            return ['Y年n月j日 H:i:s'];
+        }
+        $formats = is_array($configured) ? $configured : explode('|', (string) $configured);
+        $formats = array_map('trim', array_filter($formats, 'is_string'));
+        return array_filter($formats) ?: [$default];
+    }
+
+    private function formatDate(DateTimeImmutable $date, string $format): string
+    {
+        $locale = $this->workflow->getSetting('language');
+        if ($locale === 'en_EN') {
+            return $date->format($format);
+        }
+        $names = ['F' => 'MMMM', 'M' => 'MMM', 'l' => 'EEEE', 'D' => 'EEE', 'a' => 'a', 'A' => 'a'];
+        return preg_replace_callback('/\\\\.|[a-zA-Z]/u', function ($match) use ($date, $locale, $names) {
+            $token = $match[0];
+            if (isset($names[$token]) && class_exists(\IntlDateFormatter::class)) {
+                $label = \IntlDateFormatter::formatObject($date, $names[$token], $locale);
+                if ($label !== false) {
+                    return $label;
+                }
             }
-        }
-
-        return $time;
+            $text = $date->format($token);
+            return $token === 'F' ? ($this->lang[strtolower($text)] ?? $text) : $text;
+        }, $format);
     }
 
-
-    /**
-     * Time keywords
-     * some keywords used to
-     * trigger diferent actions
-     *
-     * @param string $check
-     * @return mixed
-     */
-    private function timeKeywords($check = '')
+    private function output(DateTimeImmutable $date, string $query): array
     {
-        $data = [
-            'until' => [
-                'hasta'
-            ],
-            'between' => [
-                'entre'
-            ],
-            'start of' => [
-                'inicio de'
-            ],
-            'end of' => [
-                'fin de'
-            ],
-        ];
-
-        if (isset($data[$check])) {
-            return $data[$check];
+        // A trailing "-5" is also the beginning of "-5 days". Show how it was read.
+        $source = preg_match('/ [+-]\d{1,4}$/D', $query) ? $date->format('P') : null;
+        // A zone on its own shows its local clock. Calculations use the display zone.
+        if ($date != $this->now || preg_match('/\bnow\b|' . self::QUANTITY . '/', $query)) {
+            $date = $date->setTimezone($this->zone);
         }
-
-        return $data;
-    }
-
-
-    /**
-     * Regex
-     * create a regex based on the keywords
-     *
-     * @param string $check
-     * @return string
-     */
-    private function timeKeywordsRegex($check)
-    {
-        $keys = $this->timeKeywords($check);
-        $params = implode('|', array_values($keys));
-        return '(' . $check . '|' . $params . ')';
+        $hint = '';
+        if ($source !== null) {
+            $target = $date->format('P');
+            $hint = $source === $target ? "UTC$source · " : "UTC$source → UTC$target · ";
+        }
+        $items = [];
+        foreach ($this->formats() as $format) {
+            $value = $this->formatDate($date, $format);
+            $items[] = [
+                'title' => $value,
+                'arg' => $value,
+                'subtitle' => $hint . sprintf($this->lang['format_subtitle'], $format),
+            ];
+        }
+        if ($date != $this->now) {
+            $span = $this->span($this->now, $date);
+            $value = sprintf($this->lang[$date < $this->now ? 'ago' : 'future'], $span);
+            $items[] = ['title' => $value, 'arg' => $value, 'subtitle' => $this->lang['timespan']];
+        }
+        $stamp = (string) $date->getTimestamp();
+        $items[] = ['title' => $stamp, 'arg' => $stamp, 'subtitle' => $this->lang['timestamp']];
+        return $items;
     }
 }

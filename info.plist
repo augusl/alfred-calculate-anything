@@ -8,24 +8,11 @@
 	<string>Tools</string>
 	<key>connections</key>
 	<dict>
-		<key>00D9A9DF-F127-4AD2-A690-9839954F0748</key>
-		<array>
-			<dict>
-				<key>destinationuid</key>
-				<string>03F82D1C-9ACF-4789-91FD-9CCF291DEFFE</string>
-				<key>modifiers</key>
-				<integer>0</integer>
-				<key>modifiersubtext</key>
-				<string></string>
-				<key>vitoclose</key>
-				<false/>
-			</dict>
-		</array>
 		<key>02CB4726-DF90-475A-835E-0038EE019394</key>
 		<array>
 			<dict>
 				<key>destinationuid</key>
-				<string>03F82D1C-9ACF-4789-91FD-9CCF291DEFFE</string>
+				<string>ABA18E77-71E3-494A-8735-A60799F419B9</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
@@ -47,21 +34,6 @@
 				<false/>
 			</dict>
 		</array>
-		<key>03F82D1C-9ACF-4789-91FD-9CCF291DEFFE</key>
-		<array>
-			<dict>
-				<key>destinationuid</key>
-				<string>ABA18E77-71E3-494A-8735-A60799F419B9</string>
-				<key>modifiers</key>
-				<integer>0</integer>
-				<key>modifiersubtext</key>
-				<string></string>
-				<key>sourceoutputuid</key>
-				<string>1E64DA99-DFCC-402C-9A49-EE8584E96A66</string>
-				<key>vitoclose</key>
-				<false/>
-			</dict>
-		</array>
 		<key>0A003B52-98B8-4E6C-927C-1A463F47C612</key>
 		<array>
 			<dict>
@@ -75,11 +47,11 @@
 				<false/>
 			</dict>
 		</array>
-		<key>2679D5D4-9D36-4AD4-A1EE-59EACA36C6E9</key>
+		<key>0C7BEE62-50AA-45FA-B278-62EA97D082AE</key>
 		<array>
 			<dict>
 				<key>destinationuid</key>
-				<string>03F82D1C-9ACF-4789-91FD-9CCF291DEFFE</string>
+				<string>ABA18E77-71E3-494A-8735-A60799F419B9</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
@@ -88,11 +60,24 @@
 				<false/>
 			</dict>
 		</array>
-		<key>35605323-7862-4781-94FE-ED0261247FB2</key>
+		<key>0E85A051-2EC3-4F27-B82E-157E30E63579</key>
 		<array>
 			<dict>
 				<key>destinationuid</key>
-				<string>03F82D1C-9ACF-4789-91FD-9CCF291DEFFE</string>
+				<string>ABA18E77-71E3-494A-8735-A60799F419B9</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>11410399-CBE3-44B9-B954-6C58F2381891</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>60D4CAA1-90B5-4EEC-B7BD-62FFAB8BCF37</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
@@ -114,37 +99,37 @@
 				<false/>
 			</dict>
 		</array>
+		<key>4424CC90-7D9E-46C7-BD21-768BADC8D6E4</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>60D4CAA1-90B5-4EEC-B7BD-62FFAB8BCF37</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>4E60B377-A2A1-4449-BA9B-3846F592F799</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>ABA18E77-71E3-494A-8735-A60799F419B9</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
 		<key>65F736EC-3B8C-4B6D-BE2C-837A63AC34A3</key>
 		<array>
 			<dict>
 				<key>destinationuid</key>
-				<string>03F82D1C-9ACF-4789-91FD-9CCF291DEFFE</string>
-				<key>modifiers</key>
-				<integer>0</integer>
-				<key>modifiersubtext</key>
-				<string></string>
-				<key>vitoclose</key>
-				<false/>
-			</dict>
-		</array>
-		<key>6B5446AC-124D-4626-92C3-D0CA1D94D27F</key>
-		<array>
-			<dict>
-				<key>destinationuid</key>
-				<string>03F82D1C-9ACF-4789-91FD-9CCF291DEFFE</string>
-				<key>modifiers</key>
-				<integer>0</integer>
-				<key>modifiersubtext</key>
-				<string></string>
-				<key>vitoclose</key>
-				<false/>
-			</dict>
-		</array>
-		<key>6B6A13A8-C671-4033-A793-EE772BA1FB48</key>
-		<array>
-			<dict>
-				<key>destinationuid</key>
-				<string>03F82D1C-9ACF-4789-91FD-9CCF291DEFFE</string>
+				<string>ABA18E77-71E3-494A-8735-A60799F419B9</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
@@ -166,11 +151,11 @@
 				<false/>
 			</dict>
 		</array>
-		<key>810259C6-0B1F-4440-99F4-7821B5226D70</key>
+		<key>7496560B-0912-4E18-A032-C9C1EBD992ED</key>
 		<array>
 			<dict>
 				<key>destinationuid</key>
-				<string>03F82D1C-9ACF-4789-91FD-9CCF291DEFFE</string>
+				<string>ABA18E77-71E3-494A-8735-A60799F419B9</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
@@ -179,37 +164,11 @@
 				<false/>
 			</dict>
 		</array>
-		<key>9059D0AE-7BF8-414C-8594-0F680FC38945</key>
+		<key>8754720B-CFF8-4D88-8D25-D847924593E7</key>
 		<array>
 			<dict>
 				<key>destinationuid</key>
-				<string>03F82D1C-9ACF-4789-91FD-9CCF291DEFFE</string>
-				<key>modifiers</key>
-				<integer>0</integer>
-				<key>modifiersubtext</key>
-				<string></string>
-				<key>vitoclose</key>
-				<false/>
-			</dict>
-		</array>
-		<key>92A43CD2-2690-4939-8B4C-7ACD21A03287</key>
-		<array>
-			<dict>
-				<key>destinationuid</key>
-				<string>03F82D1C-9ACF-4789-91FD-9CCF291DEFFE</string>
-				<key>modifiers</key>
-				<integer>0</integer>
-				<key>modifiersubtext</key>
-				<string></string>
-				<key>vitoclose</key>
-				<false/>
-			</dict>
-		</array>
-		<key>9B97B9DE-FB12-4F5A-AAF8-4608DF0C7B14</key>
-		<array>
-			<dict>
-				<key>destinationuid</key>
-				<string>03F82D1C-9ACF-4789-91FD-9CCF291DEFFE</string>
+				<string>ABA18E77-71E3-494A-8735-A60799F419B9</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
@@ -233,24 +192,11 @@
 				<false/>
 			</dict>
 		</array>
-		<key>BB2A4C00-3D9B-43BD-957F-AFF92B5A1DCB</key>
+		<key>BABC9F31-A731-4C6B-A882-F4A5F6EB4445</key>
 		<array>
 			<dict>
 				<key>destinationuid</key>
-				<string>03F82D1C-9ACF-4789-91FD-9CCF291DEFFE</string>
-				<key>modifiers</key>
-				<integer>0</integer>
-				<key>modifiersubtext</key>
-				<string></string>
-				<key>vitoclose</key>
-				<false/>
-			</dict>
-		</array>
-		<key>D037BED7-D145-4DEB-8419-84840F408A48</key>
-		<array>
-			<dict>
-				<key>destinationuid</key>
-				<string>03F82D1C-9ACF-4789-91FD-9CCF291DEFFE</string>
+				<string>ABA18E77-71E3-494A-8735-A60799F419B9</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
@@ -302,7 +248,20 @@
 		<array>
 			<dict>
 				<key>destinationuid</key>
-				<string>03F82D1C-9ACF-4789-91FD-9CCF291DEFFE</string>
+				<string>ABA18E77-71E3-494A-8735-A60799F419B9</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>E568DD92-F012-414A-85FC-ACCD1B48E364</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>ABA18E77-71E3-494A-8735-A60799F419B9</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
@@ -338,7 +297,7 @@
 				<key>escaping</key>
 				<integer>0</integer>
 				<key>keyword</key>
-				<string>0</string>
+				<string>0||1||2||3||4||5||6||7||8||9||-||.||,||０||１||２||３||４||５||６||７||８||９||－||．||，||−</string>
 				<key>queuedelaycustom</key>
 				<integer>3</integer>
 				<key>queuedelayimmediatelyinitially</key>
@@ -350,10 +309,9 @@
 				<key>runningsubtext</key>
 				<string></string>
 				<key>script</key>
-				<string>$query = "0{query}";
-include_once "./process.php";</string>
+				<string>exec /bin/bash ./workflow/run.sh "" "$alfred_workflow_keyword$1"</string>
 				<key>scriptargtype</key>
-				<integer>0</integer>
+				<integer>1</integer>
 				<key>scriptfile</key>
 				<string></string>
 				<key>subtext</key>
@@ -361,7 +319,7 @@ include_once "./process.php";</string>
 				<key>title</key>
 				<string></string>
 				<key>type</key>
-				<integer>1</integer>
+				<integer>0</integer>
 				<key>withspace</key>
 				<false/>
 			</dict>
@@ -369,562 +327,6 @@ include_once "./process.php";</string>
 			<string>alfred.workflow.input.scriptfilter</string>
 			<key>uid</key>
 			<string>02CB4726-DF90-475A-835E-0038EE019394</string>
-			<key>version</key>
-			<integer>3</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
-				<key>alfredfiltersresults</key>
-				<false/>
-				<key>alfredfiltersresultsmatchmode</key>
-				<integer>0</integer>
-				<key>argumenttreatemptyqueryasnil</key>
-				<false/>
-				<key>argumenttrimmode</key>
-				<integer>0</integer>
-				<key>argumenttype</key>
-				<integer>1</integer>
-				<key>escaping</key>
-				<integer>0</integer>
-				<key>keyword</key>
-				<string>.</string>
-				<key>queuedelaycustom</key>
-				<integer>3</integer>
-				<key>queuedelayimmediatelyinitially</key>
-				<true/>
-				<key>queuedelaymode</key>
-				<integer>0</integer>
-				<key>queuemode</key>
-				<integer>2</integer>
-				<key>runningsubtext</key>
-				<string></string>
-				<key>script</key>
-				<string>$query = "{query}";
-if (is_numeric(mb_substr($query, 0, 1))) {
-	$query = "0.{query}";	
-	include_once "./process.php";
-}</string>
-				<key>scriptargtype</key>
-				<integer>0</integer>
-				<key>scriptfile</key>
-				<string></string>
-				<key>subtext</key>
-				<string></string>
-				<key>title</key>
-				<string></string>
-				<key>type</key>
-				<integer>1</integer>
-				<key>withspace</key>
-				<false/>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.input.scriptfilter</string>
-			<key>uid</key>
-			<string>00D9A9DF-F127-4AD2-A690-9839954F0748</string>
-			<key>version</key>
-			<integer>3</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
-				<key>alfredfiltersresults</key>
-				<false/>
-				<key>alfredfiltersresultsmatchmode</key>
-				<integer>0</integer>
-				<key>argumenttreatemptyqueryasnil</key>
-				<false/>
-				<key>argumenttrimmode</key>
-				<integer>0</integer>
-				<key>argumenttype</key>
-				<integer>1</integer>
-				<key>escaping</key>
-				<integer>0</integer>
-				<key>keyword</key>
-				<string>-</string>
-				<key>queuedelaycustom</key>
-				<integer>3</integer>
-				<key>queuedelayimmediatelyinitially</key>
-				<true/>
-				<key>queuedelaymode</key>
-				<integer>0</integer>
-				<key>queuemode</key>
-				<integer>2</integer>
-				<key>runningsubtext</key>
-				<string></string>
-				<key>script</key>
-				<string>$query = "{query}";
-if (is_numeric(mb_substr($query, 0, 1))) {
-	$query = "-{query}";	
-	include_once "./process.php";
-}</string>
-				<key>scriptargtype</key>
-				<integer>0</integer>
-				<key>scriptfile</key>
-				<string></string>
-				<key>subtext</key>
-				<string></string>
-				<key>title</key>
-				<string></string>
-				<key>type</key>
-				<integer>1</integer>
-				<key>withspace</key>
-				<false/>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.input.scriptfilter</string>
-			<key>uid</key>
-			<string>9059D0AE-7BF8-414C-8594-0F680FC38945</string>
-			<key>version</key>
-			<integer>3</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
-				<key>alfredfiltersresults</key>
-				<false/>
-				<key>alfredfiltersresultsmatchmode</key>
-				<integer>0</integer>
-				<key>argumenttreatemptyqueryasnil</key>
-				<false/>
-				<key>argumenttrimmode</key>
-				<integer>0</integer>
-				<key>argumenttype</key>
-				<integer>1</integer>
-				<key>escaping</key>
-				<integer>0</integer>
-				<key>keyword</key>
-				<string>1</string>
-				<key>queuedelaycustom</key>
-				<integer>3</integer>
-				<key>queuedelayimmediatelyinitially</key>
-				<true/>
-				<key>queuedelaymode</key>
-				<integer>0</integer>
-				<key>queuemode</key>
-				<integer>2</integer>
-				<key>runningsubtext</key>
-				<string></string>
-				<key>script</key>
-				<string>$query = "1{query}";
-include_once "./process.php";</string>
-				<key>scriptargtype</key>
-				<integer>0</integer>
-				<key>scriptfile</key>
-				<string></string>
-				<key>subtext</key>
-				<string></string>
-				<key>title</key>
-				<string></string>
-				<key>type</key>
-				<integer>1</integer>
-				<key>withspace</key>
-				<false/>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.input.scriptfilter</string>
-			<key>uid</key>
-			<string>2679D5D4-9D36-4AD4-A1EE-59EACA36C6E9</string>
-			<key>version</key>
-			<integer>3</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
-				<key>alfredfiltersresults</key>
-				<false/>
-				<key>alfredfiltersresultsmatchmode</key>
-				<integer>0</integer>
-				<key>argumenttreatemptyqueryasnil</key>
-				<false/>
-				<key>argumenttrimmode</key>
-				<integer>0</integer>
-				<key>argumenttype</key>
-				<integer>1</integer>
-				<key>escaping</key>
-				<integer>0</integer>
-				<key>keyword</key>
-				<string>2</string>
-				<key>queuedelaycustom</key>
-				<integer>3</integer>
-				<key>queuedelayimmediatelyinitially</key>
-				<true/>
-				<key>queuedelaymode</key>
-				<integer>0</integer>
-				<key>queuemode</key>
-				<integer>2</integer>
-				<key>runningsubtext</key>
-				<string></string>
-				<key>script</key>
-				<string>$query = "2{query}";
-include_once "./process.php";</string>
-				<key>scriptargtype</key>
-				<integer>0</integer>
-				<key>scriptfile</key>
-				<string></string>
-				<key>subtext</key>
-				<string></string>
-				<key>title</key>
-				<string></string>
-				<key>type</key>
-				<integer>1</integer>
-				<key>withspace</key>
-				<false/>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.input.scriptfilter</string>
-			<key>uid</key>
-			<string>D037BED7-D145-4DEB-8419-84840F408A48</string>
-			<key>version</key>
-			<integer>3</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
-				<key>alfredfiltersresults</key>
-				<false/>
-				<key>alfredfiltersresultsmatchmode</key>
-				<integer>0</integer>
-				<key>argumenttreatemptyqueryasnil</key>
-				<false/>
-				<key>argumenttrimmode</key>
-				<integer>0</integer>
-				<key>argumenttype</key>
-				<integer>1</integer>
-				<key>escaping</key>
-				<integer>0</integer>
-				<key>keyword</key>
-				<string>3</string>
-				<key>queuedelaycustom</key>
-				<integer>3</integer>
-				<key>queuedelayimmediatelyinitially</key>
-				<true/>
-				<key>queuedelaymode</key>
-				<integer>0</integer>
-				<key>queuemode</key>
-				<integer>2</integer>
-				<key>runningsubtext</key>
-				<string></string>
-				<key>script</key>
-				<string>$query = "3{query}";
-include_once "./process.php";</string>
-				<key>scriptargtype</key>
-				<integer>0</integer>
-				<key>scriptfile</key>
-				<string></string>
-				<key>subtext</key>
-				<string></string>
-				<key>title</key>
-				<string></string>
-				<key>type</key>
-				<integer>1</integer>
-				<key>withspace</key>
-				<false/>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.input.scriptfilter</string>
-			<key>uid</key>
-			<string>9B97B9DE-FB12-4F5A-AAF8-4608DF0C7B14</string>
-			<key>version</key>
-			<integer>3</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
-				<key>alfredfiltersresults</key>
-				<false/>
-				<key>alfredfiltersresultsmatchmode</key>
-				<integer>0</integer>
-				<key>argumenttreatemptyqueryasnil</key>
-				<false/>
-				<key>argumenttrimmode</key>
-				<integer>0</integer>
-				<key>argumenttype</key>
-				<integer>1</integer>
-				<key>escaping</key>
-				<integer>0</integer>
-				<key>keyword</key>
-				<string>4</string>
-				<key>queuedelaycustom</key>
-				<integer>3</integer>
-				<key>queuedelayimmediatelyinitially</key>
-				<true/>
-				<key>queuedelaymode</key>
-				<integer>0</integer>
-				<key>queuemode</key>
-				<integer>2</integer>
-				<key>runningsubtext</key>
-				<string></string>
-				<key>script</key>
-				<string>$query = "4{query}";
-include_once "./process.php";</string>
-				<key>scriptargtype</key>
-				<integer>0</integer>
-				<key>scriptfile</key>
-				<string></string>
-				<key>subtext</key>
-				<string></string>
-				<key>title</key>
-				<string></string>
-				<key>type</key>
-				<integer>1</integer>
-				<key>withspace</key>
-				<false/>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.input.scriptfilter</string>
-			<key>uid</key>
-			<string>6B5446AC-124D-4626-92C3-D0CA1D94D27F</string>
-			<key>version</key>
-			<integer>3</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
-				<key>alfredfiltersresults</key>
-				<false/>
-				<key>alfredfiltersresultsmatchmode</key>
-				<integer>0</integer>
-				<key>argumenttreatemptyqueryasnil</key>
-				<false/>
-				<key>argumenttrimmode</key>
-				<integer>0</integer>
-				<key>argumenttype</key>
-				<integer>1</integer>
-				<key>escaping</key>
-				<integer>0</integer>
-				<key>keyword</key>
-				<string>5</string>
-				<key>queuedelaycustom</key>
-				<integer>3</integer>
-				<key>queuedelayimmediatelyinitially</key>
-				<true/>
-				<key>queuedelaymode</key>
-				<integer>0</integer>
-				<key>queuemode</key>
-				<integer>2</integer>
-				<key>runningsubtext</key>
-				<string></string>
-				<key>script</key>
-				<string>$query = "5{query}";
-include_once "./process.php";</string>
-				<key>scriptargtype</key>
-				<integer>0</integer>
-				<key>scriptfile</key>
-				<string></string>
-				<key>subtext</key>
-				<string></string>
-				<key>title</key>
-				<string></string>
-				<key>type</key>
-				<integer>1</integer>
-				<key>withspace</key>
-				<false/>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.input.scriptfilter</string>
-			<key>uid</key>
-			<string>BB2A4C00-3D9B-43BD-957F-AFF92B5A1DCB</string>
-			<key>version</key>
-			<integer>3</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
-				<key>alfredfiltersresults</key>
-				<false/>
-				<key>alfredfiltersresultsmatchmode</key>
-				<integer>0</integer>
-				<key>argumenttreatemptyqueryasnil</key>
-				<false/>
-				<key>argumenttrimmode</key>
-				<integer>0</integer>
-				<key>argumenttype</key>
-				<integer>1</integer>
-				<key>escaping</key>
-				<integer>0</integer>
-				<key>keyword</key>
-				<string>6</string>
-				<key>queuedelaycustom</key>
-				<integer>3</integer>
-				<key>queuedelayimmediatelyinitially</key>
-				<true/>
-				<key>queuedelaymode</key>
-				<integer>0</integer>
-				<key>queuemode</key>
-				<integer>2</integer>
-				<key>runningsubtext</key>
-				<string></string>
-				<key>script</key>
-				<string>$query = "6{query}";
-include_once "./process.php";</string>
-				<key>scriptargtype</key>
-				<integer>0</integer>
-				<key>scriptfile</key>
-				<string></string>
-				<key>subtext</key>
-				<string></string>
-				<key>title</key>
-				<string></string>
-				<key>type</key>
-				<integer>1</integer>
-				<key>withspace</key>
-				<false/>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.input.scriptfilter</string>
-			<key>uid</key>
-			<string>6B6A13A8-C671-4033-A793-EE772BA1FB48</string>
-			<key>version</key>
-			<integer>3</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
-				<key>alfredfiltersresults</key>
-				<false/>
-				<key>alfredfiltersresultsmatchmode</key>
-				<integer>0</integer>
-				<key>argumenttreatemptyqueryasnil</key>
-				<false/>
-				<key>argumenttrimmode</key>
-				<integer>0</integer>
-				<key>argumenttype</key>
-				<integer>1</integer>
-				<key>escaping</key>
-				<integer>0</integer>
-				<key>keyword</key>
-				<string>7</string>
-				<key>queuedelaycustom</key>
-				<integer>3</integer>
-				<key>queuedelayimmediatelyinitially</key>
-				<true/>
-				<key>queuedelaymode</key>
-				<integer>0</integer>
-				<key>queuemode</key>
-				<integer>2</integer>
-				<key>runningsubtext</key>
-				<string></string>
-				<key>script</key>
-				<string>$query = "7{query}";
-include_once "./process.php";</string>
-				<key>scriptargtype</key>
-				<integer>0</integer>
-				<key>scriptfile</key>
-				<string></string>
-				<key>subtext</key>
-				<string></string>
-				<key>title</key>
-				<string></string>
-				<key>type</key>
-				<integer>1</integer>
-				<key>withspace</key>
-				<false/>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.input.scriptfilter</string>
-			<key>uid</key>
-			<string>92A43CD2-2690-4939-8B4C-7ACD21A03287</string>
-			<key>version</key>
-			<integer>3</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
-				<key>alfredfiltersresults</key>
-				<false/>
-				<key>alfredfiltersresultsmatchmode</key>
-				<integer>0</integer>
-				<key>argumenttreatemptyqueryasnil</key>
-				<false/>
-				<key>argumenttrimmode</key>
-				<integer>0</integer>
-				<key>argumenttype</key>
-				<integer>1</integer>
-				<key>escaping</key>
-				<integer>0</integer>
-				<key>keyword</key>
-				<string>8</string>
-				<key>queuedelaycustom</key>
-				<integer>3</integer>
-				<key>queuedelayimmediatelyinitially</key>
-				<true/>
-				<key>queuedelaymode</key>
-				<integer>0</integer>
-				<key>queuemode</key>
-				<integer>2</integer>
-				<key>runningsubtext</key>
-				<string></string>
-				<key>script</key>
-				<string>$query = "8{query}";
-include_once "./process.php";</string>
-				<key>scriptargtype</key>
-				<integer>0</integer>
-				<key>scriptfile</key>
-				<string></string>
-				<key>subtext</key>
-				<string></string>
-				<key>title</key>
-				<string></string>
-				<key>type</key>
-				<integer>1</integer>
-				<key>withspace</key>
-				<false/>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.input.scriptfilter</string>
-			<key>uid</key>
-			<string>810259C6-0B1F-4440-99F4-7821B5226D70</string>
-			<key>version</key>
-			<integer>3</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
-				<key>alfredfiltersresults</key>
-				<false/>
-				<key>alfredfiltersresultsmatchmode</key>
-				<integer>0</integer>
-				<key>argumenttreatemptyqueryasnil</key>
-				<false/>
-				<key>argumenttrimmode</key>
-				<integer>0</integer>
-				<key>argumenttype</key>
-				<integer>1</integer>
-				<key>escaping</key>
-				<integer>0</integer>
-				<key>keyword</key>
-				<string>9</string>
-				<key>queuedelaycustom</key>
-				<integer>3</integer>
-				<key>queuedelayimmediatelyinitially</key>
-				<true/>
-				<key>queuedelaymode</key>
-				<integer>0</integer>
-				<key>queuemode</key>
-				<integer>2</integer>
-				<key>runningsubtext</key>
-				<string></string>
-				<key>script</key>
-				<string>$query = "9{query}";
-include_once "./process.php";</string>
-				<key>scriptargtype</key>
-				<integer>0</integer>
-				<key>scriptfile</key>
-				<string></string>
-				<key>subtext</key>
-				<string></string>
-				<key>title</key>
-				<string></string>
-				<key>type</key>
-				<integer>1</integer>
-				<key>withspace</key>
-				<false/>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.input.scriptfilter</string>
-			<key>uid</key>
-			<string>35605323-7862-4781-94FE-ED0261247FB2</string>
 			<key>version</key>
 			<integer>3</integer>
 		</dict>
@@ -956,11 +358,9 @@ include_once "./process.php";</string>
 				<key>runningsubtext</key>
 				<string>Calculating...</string>
 				<key>script</key>
-				<string>$query = "{query}";
-$action = 'vat';
-include_once "./process.php";</string>
+				<string>exec /bin/bash ./workflow/run.sh "vat" "$1"</string>
 				<key>scriptargtype</key>
-				<integer>0</integer>
+				<integer>1</integer>
 				<key>scriptfile</key>
 				<string></string>
 				<key>subtext</key>
@@ -968,7 +368,7 @@ include_once "./process.php";</string>
 				<key>title</key>
 				<string>Calculate VAT</string>
 				<key>type</key>
-				<integer>1</integer>
+				<integer>0</integer>
 				<key>withspace</key>
 				<true/>
 			</dict>
@@ -1012,7 +412,7 @@ include_once "./process.php";</string>
 				<key>argumenttype</key>
 				<integer>0</integer>
 				<key>escaping</key>
-				<integer>4</integer>
+				<integer>0</integer>
 				<key>keyword</key>
 				<string>time</string>
 				<key>queuedelaycustom</key>
@@ -1026,11 +426,9 @@ include_once "./process.php";</string>
 				<key>runningsubtext</key>
 				<string>Calculating Time...</string>
 				<key>script</key>
-				<string>$query = "{query}";
-$action = 'time';
-include_once "./process.php";</string>
+				<string>exec /bin/bash ./workflow/run.sh "time" "$1"</string>
 				<key>scriptargtype</key>
-				<integer>0</integer>
+				<integer>1</integer>
 				<key>scriptfile</key>
 				<string></string>
 				<key>subtext</key>
@@ -1038,7 +436,7 @@ include_once "./process.php";</string>
 				<key>title</key>
 				<string>Calculate Time</string>
 				<key>type</key>
-				<integer>1</integer>
+				<integer>0</integer>
 				<key>withspace</key>
 				<true/>
 			</dict>
@@ -1052,44 +450,12 @@ include_once "./process.php";</string>
 		<dict>
 			<key>config</key>
 			<dict>
-				<key>conditions</key>
-				<array>
-					<dict>
-						<key>inputstring</key>
-						<string>{var:action}</string>
-						<key>matchcasesensitive</key>
-						<false/>
-						<key>matchmode</key>
-						<integer>1</integer>
-						<key>matchstring</key>
-						<string>update</string>
-						<key>outputlabel</key>
-						<string>Clipboard</string>
-						<key>uid</key>
-						<string>1E64DA99-DFCC-402C-9A49-EE8584E96A66</string>
-					</dict>
-				</array>
-				<key>elselabel</key>
-				<string>Update</string>
-				<key>hideelse</key>
-				<true/>
-			</dict>
-			<key>type</key>
-			<string>alfred.workflow.utility.conditional</string>
-			<key>uid</key>
-			<string>03F82D1C-9ACF-4789-91FD-9CCF291DEFFE</string>
-			<key>version</key>
-			<integer>1</integer>
-		</dict>
-		<dict>
-			<key>config</key>
-			<dict>
 				<key>argumenttype</key>
 				<integer>2</integer>
 				<key>keyword</key>
 				<string>_caclear</string>
 				<key>subtext</key>
-				<string>Clear all caches of this workflow</string>
+				<string>Clear cached rates · 清除汇率缓存 / 清除匯率快取</string>
 				<key>text</key>
 				<string>Calculate Anything Clear Cache</string>
 				<key>withspace</key>
@@ -1129,15 +495,15 @@ include_once "./process.php";</string>
 				<key>concurrently</key>
 				<false/>
 				<key>escaping</key>
-				<integer>102</integer>
-				<key>script</key>
-				<string>include_once "./workflow/lib/clear.php";</string>
-				<key>scriptargtype</key>
 				<integer>0</integer>
+				<key>script</key>
+				<string>exec /bin/bash ./workflow/run.sh clear</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
 				<key>scriptfile</key>
 				<string></string>
 				<key>type</key>
-				<integer>1</integer>
+				<integer>0</integer>
 			</dict>
 			<key>type</key>
 			<string>alfred.workflow.action.script</string>
@@ -1261,7 +627,7 @@ function setVariable(key, val, exportable) {
 
 function removeVariable(key) {
 	Application('com.runningwithcrayons.Alfred').removeConfiguration(key, {
-  		inWorkflow: $.getenv('alfred_workflow_bundleid')
+		inWorkflow: $.getenv('alfred_workflow_bundleid')
 	});
 }
 
@@ -1275,7 +641,7 @@ function run(argv) {
 	try {
 	    deleteVar = $.getenv('configure_remove') === 'true';
 	} catch (e) {
-    		deleteVar = false;
+		deleteVar = false;
 	}
 
 	if (deleteVar) {
@@ -1346,11 +712,482 @@ function run(argv) {
 			<key>version</key>
 			<integer>1</integer>
 		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>color</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>2</integer>
+				<key>runningsubtext</key>
+				<string></string>
+				<key>script</key>
+				<string>exec /bin/bash ./workflow/run.sh "color" "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>Try #09f to rgb or rgba(255,0,0,0.5) to hex</string>
+				<key>title</key>
+				<string>Convert a color</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>BABC9F31-A731-4C6B-A882-F4A5F6EB4445</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>时间</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>2</integer>
+				<key>runningsubtext</key>
+				<string></string>
+				<key>script</key>
+				<string>exec /bin/bash ./workflow/run.sh "time" "$1" "zh_CN"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>试试 明天、加 3 个工作日 或 2026年12月31日</string>
+				<key>title</key>
+				<string>计算时间</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>0E85A051-2EC3-4F27-B82E-157E30E63579</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>時間</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>2</integer>
+				<key>runningsubtext</key>
+				<string></string>
+				<key>script</key>
+				<string>exec /bin/bash ./workflow/run.sh "time" "$1" "zh_TW"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>試試 明天、加 3 個工作日 或 2026年12月31日</string>
+				<key>title</key>
+				<string>計算時間</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>8754720B-CFF8-4D88-8D25-D847924593E7</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>增值税</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>2</integer>
+				<key>runningsubtext</key>
+				<string></string>
+				<key>script</key>
+				<string>exec /bin/bash ./workflow/run.sh "vat" "$1" "zh_CN"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>输入金额，查看税额、含税价和未税价</string>
+				<key>title</key>
+				<string>计算增值税</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>7496560B-0912-4E18-A032-C9C1EBD992ED</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>營業稅||增值稅</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>2</integer>
+				<key>runningsubtext</key>
+				<string></string>
+				<key>script</key>
+				<string>exec /bin/bash ./workflow/run.sh "vat" "$1" "zh_TW"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>輸入金額，查看稅額、含稅價和未稅價</string>
+				<key>title</key>
+				<string>計算營業稅</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>0C7BEE62-50AA-45FA-B278-62EA97D082AE</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>颜色</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>2</integer>
+				<key>runningsubtext</key>
+				<string></string>
+				<key>script</key>
+				<string>exec /bin/bash ./workflow/run.sh "color" "$1" "zh_CN"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>例如 #09f 转 RGB</string>
+				<key>title</key>
+				<string>转换颜色</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>4E60B377-A2A1-4449-BA9B-3846F592F799</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>顏色</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>2</integer>
+				<key>runningsubtext</key>
+				<string></string>
+				<key>script</key>
+				<string>exec /bin/bash ./workflow/run.sh "color" "$1" "zh_TW"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>例如 #09f 轉 RGB</string>
+				<key>title</key>
+				<string>轉換顏色</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>E568DD92-F012-414A-85FC-ACCD1B48E364</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>autopaste</key>
+				<true/>
+				<key>clipboardtext</key>
+				<string>{query}</string>
+				<key>ignoredynamicplaceholders</key>
+				<false/>
+				<key>transient</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.clipboard</string>
+			<key>uid</key>
+			<string>60D4CAA1-90B5-4EEC-B7BD-62FFAB8BCF37</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>1</integer>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>len||字节数||位元組數</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>2</integer>
+				<key>runningsubtext</key>
+				<string></string>
+				<key>script</key>
+				<string>exec /bin/bash ./workflow/run.sh "len" "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>len 你好 → 6    ↵ Paste number · 粘贴数字 · 貼上數字</string>
+				<key>title</key>
+				<string>UTF-8 bytes · 字节数 · 位元組數</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>11410399-CBE3-44B9-B954-6C58F2381891</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>1</integer>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>count||字符数||字元數</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>2</integer>
+				<key>runningsubtext</key>
+				<string></string>
+				<key>script</key>
+				<string>exec /bin/bash ./workflow/run.sh "count" "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>count 你好 → 2    ↵ Paste number · 粘贴数字 · 貼上數字</string>
+				<key>title</key>
+				<string>Unicode code points · 字符数 · 字元數</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>4424CC90-7D9E-46C7-BD21-768BADC8D6E4</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
 	</array>
 	<key>readme</key>
-	<string>**Calculate Anything** is a workflow for Alfred, that uses natural language and is able to calculate multiple things like currency, cryptocurrency, time, distance, data storage, units, vat, px, em, rem, percentage, color and more.
+	<string>**Calculate Anything** is a workflow for Alfred, that uses natural language and is able to calculate multiple things like currency, cryptocurrency, time, distance, data storage, units, vat, px, em, rem, percentage, color, text length and more.
 
 ![Calculate Anything](./assets/calculate-anything.jpg)
+
+## Alfred 6.0.6 · PHP 8.3–8.6
+
+Install PHP with `brew install php`. Choose **Language** in Configure Workflow. English queries work in every language.
+
+- 简体中文 — 100公里转米、20占50的百分比、时间 明天、增值税 400、颜色 #09f 转 rgb
+- 繁體中文 — 100公里轉公尺、20佔50的百分比、時間 明天、營業稅 400、顏色 #09f 轉 rgb
+- Color — color #09f to rgb, color rgba(255,0,0,0.5) to hex
+
+人民币 / 人民幣 — CNY, RMB
+日元 / 日圓 — JPY, ¥, ￥
 
 ## Why
 There are several conversion workflows out there but I wanted a workflow that worked naturally. For example, you can open Alfred, type 100 + 9 and get a result. No need for keywords or hotkeys -- it just works. With Calculate Anything you can do the same, simply type 100 + 16%, 100 euros to usd, 100km in cm or 100 years to hours and many more.
@@ -1358,8 +1195,8 @@ There are several conversion workflows out there but I wanted a workflow that wo
 ## Features
 
 - **Natural language** - type `100 euros to dollars`, `100 euros in usd`, `100€ to $`, `100eur usd`, `100 euros a dolares` -- it does not matter, the same result will be displayed
-- **Currency** - Up to 168 currencies
-- **Cryptocurrency** - Support for up to 5,000 cryptocurrencies
+- **Currency** - Choose Fixer with an API key or Frankfurter for public daily reference rates. Coverage varies by provider.
+- **Cryptocurrency** - 7,672 assets and 6,637 distinct tickers. Enter a CoinMarketCap key or enable Public crypto quotes. Non-USD fiat conversions also use your chosen currency provider.
 - **Units** - `100 kilometers to meters` or `100 km to m` or simply `100km m`
 - **Data Storage** - `100 gigabytes in megabytes`, `2 gb to mb`, `400MiB to kib`, `2tb gb` etc.
 - **Percentages** - `100 + 16%`, `100 - 16%`, `40 as a % of 50`, `20 is what % of 50` etc.
@@ -1384,9 +1221,21 @@ You can simply open Alfred and start typing, here you can see some examples of w
 - 100€ to $
 - 100 ¥ in €
 - 100¥ €
+- 100 us dollars
 - 100eur (if no target the currency will be converted to the base currencies that you configured)
 
 #### Cryptocurrency conversion
+
+- 1SOL to USD / 1 @wrapped-solana to USD
+- 1 888 in USD / 1 401JK
+- 1＠wrapped-solana 转美元 / 1＠wrapped-solana 換美元
+- 1 @ronin to RON
+- 1比特币转聪 / 1比特幣換聰
+- 1币安币转美元 / 1索拉納換美元
+
+Use @ followed by the CoinMarketCap URL slug to choose a specific asset. BTC to sats works offline.
+免密钥查询请启用「公开币价」。同名币可用 `@项目标识` 指定。币价默认缓存 1 小时。
+免金鑰查詢請啟用「公開幣價」。同名幣可用 `@專案識別碼` 指定。幣價預設快取 1 小時。
 
 - 2 bitcoins to dollars
 - 0.1 bitcoin in dollars
@@ -1416,7 +1265,7 @@ You can simply open Alfred and start typing, here you can see some examples of w
 - 10years to seconds
 - 10 years hr
 - 1 year to sec
-- 1hr secods
+- 1hr seconds
 - 1hr s
 - 10 days hr
 - 10 días a horas (use your own language)
@@ -1453,7 +1302,7 @@ Translations and natural language can also be used
 - 40 como % de 50
 
 
-#### PX, EM, REM, PT conersion
+#### PX, EM, REM, PT conversion
 
 - 12px
 - 12px to em
@@ -1461,11 +1310,47 @@ Translations and natural language can also be used
 - 2rem
 - 2rem to pt
 - 12px in em base 17px
+- 12px in em base 20
 
+
+#### Text length · 文本长度 · 文字長度
+
+- len 你好, 世界 → 14 UTF-8 bytes
+- count 你好, 世界 → 6 Unicode code points
+- 字节数 你好 → 6，字符数 你好 → 2
+- 位元組數 你好 → 6，字元數 你好 → 2
+
+Return copies and pastes the number into the active app. Spaces count. A single emoji can contain multiple code points.
+按回车复制并粘贴数字。按 Return 複製並貼上數字。
+
+Based on [Alfred Strlen](https://github.com/crispgm/alfred-strlen) by David Zhang. MIT License, Copyright (c) 2021 David Zhang.
 
 #### Time
 
-Given its less frequently used, time conversions require the use of the keyword `time`.
+Use `time`, `时间` or `時間` to calculate dates and times.
+
+- 时间 2024年1月1日到2024年3月1日有几天 → 60天
+- 时间 2024年3月1日 - 3月 + 1天 → 2023年12月2日 00:00:00
+- 时间 2024年3月31日 - 1月 下午3点 → 2024年2月29日 15:00:00
+- 時間 今年3月1日至3月 下午3點 → 15小時
+- 时间 2024年1月31日加1个月上午9点 → 2024年2月29日 09:00:00
+- 時間 2024年2月29日加1年下午3點 → 2025年2月28日 15:00:00
+- 時間 2024年1月31日加1個月加1天 → 2024年3月1日 00:00:00
+- 時間 2024年12月31日晚上12點 → 2025年1月1日 00:00:00
+
+Use GMT+8, UTC+08:00 or Asia/Singapore to specify the input time zone.
+Enter a zone alone to see its local clock. Calculations use the local date there and display the result in your configured zone.
+After a date, -5 means UTC−5. Use -5 days to subtract five days.
+- time America/New_York
+- time 2024-03-01 GMT+8 Monday 09:00 → 2024-03-04 01:00 in UTC
+- time 2024-03-01 1200 Monday → 2024-03-04 12:00
+- time 2024-03-01 3pm next Monday → 2024-03-04 15:00
+- 时间 1200 下周一
+- 時間 1200 下週一
+- 时间 GMT+8 下周一上午9点
+- 時間 GMT+8 下週一上午9點
+- 时间 明天上午9点 America/New_York
+- 時間 明天上午9點 America/New_York
 
 converts the timestamp to a regular date
 - time 1577836800
@@ -1473,6 +1358,10 @@ converts the timestamp to a regular date
 gives you the time from now plus 15 days
 - time +15 days
 - time now plus 3 days
+- time +15 mins
+- time 2024-03-01 +1 fortnight → 2024-03-15
+- time 2024-03-01 12:00 +2 monday → 2024-03-11 12:00
+Use +100 Mondays to count weekdays by name and UTC+01:00 to specify a time zone.
 
 gives you the time from now plus 3 working days
 - time today + 3 workdays
@@ -1487,7 +1376,7 @@ You can find more examples in the documentation, link at the bottom.
 
 #### Vat
 
-Given its less frequently used, time conversions require the use of the keyword `vat`.
+Use the VAT keyword to show all three amounts.
 
 - vat of 400 (with a 16% VAT configured, a percentage you can configure)
 
@@ -1504,159 +1393,138 @@ If you need help please do not hesitate to open an issue filling all the questio
 **Made with love by https://www.biati.digital**</string>
 	<key>uidata</key>
 	<dict>
-		<key>00D9A9DF-F127-4AD2-A690-9839954F0748</key>
-		<dict>
-			<key>xpos</key>
-			<real>250</real>
-			<key>ypos</key>
-			<real>35</real>
-		</dict>
 		<key>02CB4726-DF90-475A-835E-0038EE019394</key>
 		<dict>
 			<key>xpos</key>
 			<real>80</real>
 			<key>ypos</key>
-			<real>35</real>
+			<real>40</real>
 		</dict>
 		<key>03AE9542-EE54-423A-86E0-9B669EDE5A98</key>
 		<dict>
 			<key>xpos</key>
 			<real>290</real>
 			<key>ypos</key>
-			<real>1680</real>
-		</dict>
-		<key>03F82D1C-9ACF-4789-91FD-9CCF291DEFFE</key>
-		<dict>
-			<key>xpos</key>
-			<real>410</real>
-			<key>ypos</key>
-			<real>1360</real>
+			<real>825</real>
 		</dict>
 		<key>0A003B52-98B8-4E6C-927C-1A463F47C612</key>
 		<dict>
 			<key>xpos</key>
 			<real>290</real>
 			<key>ypos</key>
-			<real>1800</real>
+			<real>945</real>
+		</dict>
+		<key>0C7BEE62-50AA-45FA-B278-62EA97D082AE</key>
+		<dict>
+			<key>xpos</key>
+			<real>490</real>
+			<key>ypos</key>
+			<real>310</real>
+		</dict>
+		<key>0E85A051-2EC3-4F27-B82E-157E30E63579</key>
+		<dict>
+			<key>xpos</key>
+			<real>285</real>
+			<key>ypos</key>
+			<real>175</real>
+		</dict>
+		<key>11410399-CBE3-44B9-B954-6C58F2381891</key>
+		<dict>
+			<key>xpos</key>
+			<real>635</real>
+			<key>ypos</key>
+			<real>620</real>
 		</dict>
 		<key>211A2F0B-BCFD-4FBD-B058-548162E358B4</key>
 		<dict>
 			<key>xpos</key>
 			<real>365</real>
 			<key>ypos</key>
-			<real>1770</real>
-		</dict>
-		<key>2679D5D4-9D36-4AD4-A1EE-59EACA36C6E9</key>
-		<dict>
-			<key>xpos</key>
-			<real>80</real>
-			<key>ypos</key>
-			<real>160</real>
-		</dict>
-		<key>35605323-7862-4781-94FE-ED0261247FB2</key>
-		<dict>
-			<key>xpos</key>
-			<real>80</real>
-			<key>ypos</key>
-			<real>1095</real>
+			<real>915</real>
 		</dict>
 		<key>3D4DB816-B39C-482D-80EA-3F64F3DF1644</key>
 		<dict>
 			<key>xpos</key>
 			<real>80</real>
 			<key>ypos</key>
-			<real>1770</real>
+			<real>915</real>
+		</dict>
+		<key>4424CC90-7D9E-46C7-BD21-768BADC8D6E4</key>
+		<dict>
+			<key>xpos</key>
+			<real>635</real>
+			<key>ypos</key>
+			<real>755</real>
+		</dict>
+		<key>4E60B377-A2A1-4449-BA9B-3846F592F799</key>
+		<dict>
+			<key>xpos</key>
+			<real>285</real>
+			<key>ypos</key>
+			<real>445</real>
+		</dict>
+		<key>60D4CAA1-90B5-4EEC-B7BD-62FFAB8BCF37</key>
+		<dict>
+			<key>xpos</key>
+			<real>850</real>
+			<key>ypos</key>
+			<real>688</real>
 		</dict>
 		<key>65F736EC-3B8C-4B6D-BE2C-837A63AC34A3</key>
 		<dict>
 			<key>xpos</key>
 			<real>80</real>
 			<key>ypos</key>
-			<real>1225</real>
-		</dict>
-		<key>6B5446AC-124D-4626-92C3-D0CA1D94D27F</key>
-		<dict>
-			<key>xpos</key>
-			<real>80</real>
-			<key>ypos</key>
-			<real>510</real>
-		</dict>
-		<key>6B6A13A8-C671-4033-A793-EE772BA1FB48</key>
-		<dict>
-			<key>xpos</key>
-			<real>80</real>
-			<key>ypos</key>
-			<real>740</real>
+			<real>310</real>
 		</dict>
 		<key>73B44DBE-FC34-4F54-8A7D-A1EAA2A0EE58</key>
 		<dict>
 			<key>xpos</key>
 			<real>80</real>
 			<key>ypos</key>
-			<real>1475</real>
+			<real>620</real>
 		</dict>
-		<key>810259C6-0B1F-4440-99F4-7821B5226D70</key>
+		<key>7496560B-0912-4E18-A032-C9C1EBD992ED</key>
 		<dict>
 			<key>xpos</key>
-			<real>80</real>
+			<real>285</real>
 			<key>ypos</key>
-			<real>975</real>
+			<real>310</real>
 		</dict>
-		<key>9059D0AE-7BF8-414C-8594-0F680FC38945</key>
+		<key>8754720B-CFF8-4D88-8D25-D847924593E7</key>
 		<dict>
 			<key>xpos</key>
-			<real>250</real>
+			<real>490</real>
 			<key>ypos</key>
-			<real>160</real>
-		</dict>
-		<key>92A43CD2-2690-4939-8B4C-7ACD21A03287</key>
-		<dict>
-			<key>xpos</key>
-			<real>80</real>
-			<key>ypos</key>
-			<real>860</real>
-		</dict>
-		<key>9B97B9DE-FB12-4F5A-AAF8-4608DF0C7B14</key>
-		<dict>
-			<key>xpos</key>
-			<real>80</real>
-			<key>ypos</key>
-			<real>395</real>
+			<real>175</real>
 		</dict>
 		<key>ABA18E77-71E3-494A-8735-A60799F419B9</key>
 		<dict>
 			<key>xpos</key>
-			<real>570</real>
+			<real>740</real>
 			<key>ypos</key>
-			<real>1225</real>
+			<real>250</real>
 		</dict>
 		<key>B65669C2-6057-4003-B79B-2AEFB92E07CE</key>
 		<dict>
 			<key>xpos</key>
 			<real>230</real>
 			<key>ypos</key>
-			<real>1680</real>
+			<real>825</real>
 		</dict>
-		<key>BB2A4C00-3D9B-43BD-957F-AFF92B5A1DCB</key>
+		<key>BABC9F31-A731-4C6B-A882-F4A5F6EB4445</key>
 		<dict>
 			<key>xpos</key>
 			<real>80</real>
 			<key>ypos</key>
-			<real>625</real>
+			<real>445</real>
 		</dict>
 		<key>BEA1F80D-6781-4CB6-AA39-92C8A5D8BD82</key>
 		<dict>
 			<key>xpos</key>
 			<real>450</real>
 			<key>ypos</key>
-			<real>1475</real>
-		</dict>
-		<key>D037BED7-D145-4DEB-8419-84840F408A48</key>
-		<dict>
-			<key>xpos</key>
-			<real>80</real>
-			<key>ypos</key>
-			<real>280</real>
+			<real>620</real>
 		</dict>
 		<key>D0EBB9BB-23B4-4BF8-9776-01D12130DC2A</key>
 		<dict>
@@ -1665,35 +1533,42 @@ If you need help please do not hesitate to open an issue filling all the questio
 			<key>xpos</key>
 			<real>275</real>
 			<key>ypos</key>
-			<real>1475</real>
+			<real>620</real>
 		</dict>
 		<key>D29D156D-3EB3-4E6A-97D4-DE50834BBDAD</key>
 		<dict>
 			<key>xpos</key>
 			<real>80</real>
 			<key>ypos</key>
-			<real>1650</real>
+			<real>795</real>
 		</dict>
 		<key>DAE2385A-3F7A-4CAE-8A23-EA406D2F5E6A</key>
 		<dict>
 			<key>xpos</key>
 			<real>365</real>
 			<key>ypos</key>
-			<real>1650</real>
+			<real>795</real>
 		</dict>
 		<key>DEA519D6-6B0A-4B4A-9B56-917B28B78090</key>
 		<dict>
 			<key>xpos</key>
 			<real>230</real>
 			<key>ypos</key>
-			<real>1800</real>
+			<real>945</real>
 		</dict>
 		<key>DEEA362A-4FDA-454E-9BC6-57B0F3C9FC10</key>
 		<dict>
 			<key>xpos</key>
 			<real>80</real>
 			<key>ypos</key>
-			<real>1340</real>
+			<real>175</real>
+		</dict>
+		<key>E568DD92-F012-414A-85FC-ACCD1B48E364</key>
+		<dict>
+			<key>xpos</key>
+			<real>490</real>
+			<key>ypos</key>
+			<real>445</real>
 		</dict>
 	</dict>
 	<key>userconfigurationconfig</key>
@@ -1717,12 +1592,20 @@ If you need help please do not hesitate to open an issue filling all the questio
 						<string>Swedish</string>
 						<string>sv_SE</string>
 					</array>
+					<array>
+						<string>简体中文</string>
+						<string>zh_CN</string>
+					</array>
+					<array>
+						<string>繁體中文</string>
+						<string>zh_TW</string>
+					</array>
 				</array>
 			</dict>
 			<key>description</key>
-			<string>Prefered language to use in the workflow</string>
+			<string>Choose a language for queries and results. 中文模式也可使用英文关键词。繁體中文模式也可使用英文關鍵字。</string>
 			<key>label</key>
-			<string>Language</string>
+			<string>Language · 语言 / 語言</string>
 			<key>type</key>
 			<string>popupbutton</string>
 			<key>variable</key>
@@ -1746,7 +1629,7 @@ If you need help please do not hesitate to open an issue filling all the questio
 				</array>
 			</dict>
 			<key>description</key>
-			<string>Select the decimal separator</string>
+			<string>Select the decimal separator · 输入小数点 / 輸入小數點</string>
 			<key>label</key>
 			<string>Input decimal separator</string>
 			<key>type</key>
@@ -1776,7 +1659,7 @@ If you need help please do not hesitate to open an issue filling all the questio
 				</array>
 			</dict>
 			<key>description</key>
-			<string>Choose how you want to format the numbers</string>
+			<string>Choose how you want to format the numbers · 数字显示格式 / 數字顯示格式</string>
 			<key>label</key>
 			<string>Number output format</string>
 			<key>type</key>
@@ -1792,7 +1675,7 @@ If you need help please do not hesitate to open an issue filling all the questio
 				<key>pairs</key>
 				<array>
 					<array>
-						<string>Select Time Zone</string>
+						<string>System time zone</string>
 						<string>none</string>
 					</array>
 					<array>
@@ -2152,8 +2035,16 @@ If you need help please do not hesitate to open an issue filling all the questio
 						<string>America/Chihuahua</string>
 					</array>
 					<array>
+						<string>America/Ciudad Juarez</string>
+						<string>America/Ciudad_Juarez</string>
+					</array>
+					<array>
 						<string>America/Costa Rica</string>
 						<string>America/Costa_Rica</string>
+					</array>
+					<array>
+						<string>America/Coyhaique</string>
+						<string>America/Coyhaique</string>
 					</array>
 					<array>
 						<string>America/Creston</string>
@@ -3148,6 +3039,10 @@ If you need help please do not hesitate to open an issue filling all the questio
 						<string>Europe/Kirov</string>
 					</array>
 					<array>
+						<string>Europe/Kyiv</string>
+						<string>Europe/Kyiv</string>
+					</array>
+					<array>
 						<string>Europe/Lisbon</string>
 						<string>Europe/Lisbon</string>
 					</array>
@@ -3498,7 +3393,7 @@ If you need help please do not hesitate to open an issue filling all the questio
 				</array>
 			</dict>
 			<key>description</key>
-			<string>Select your time zone to calculate dates in your time</string>
+			<string>Select your time zone to calculate dates in your time · 时区 / 時區</string>
 			<key>label</key>
 			<string>Time zone</string>
 			<key>type</key>
@@ -3519,7 +3414,7 @@ If you need help please do not hesitate to open an issue filling all the questio
 				<true/>
 			</dict>
 			<key>description</key>
-			<string>Number of decimals to display in currency conversions, you can enter -1 to display different number of decimals depending on your query</string>
+			<string>Decimal places for fiat currencies. Use -1 for automatic precision. · 货币小数位 / 貨幣小數位</string>
 			<key>label</key>
 			<string>Currency decimals</string>
 			<key>type</key>
@@ -3540,13 +3435,39 @@ If you need help please do not hesitate to open an issue filling all the questio
 				<true/>
 			</dict>
 			<key>description</key>
-			<string>If you type "100 Yen" it will automatically be converted to the currencies defined here separated by comma, for example: USD, EUR</string>
+			<string>Target currencies for queries such as 100 Yen. Separate codes with commas. · 默认目标货币 / 預設目標貨幣</string>
 			<key>label</key>
 			<string>Set base currencies</string>
 			<key>type</key>
 			<string>textfield</string>
 			<key>variable</key>
 			<string>base_currencies</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>fixer</string>
+				<key>pairs</key>
+				<array>
+					<array>
+						<string>Fixer / APILayer</string>
+						<string>fixer</string>
+					</array>
+					<array>
+						<string>Frankfurter · 免密钥 / 免金鑰</string>
+						<string>frankfurter</string>
+					</array>
+				</array>
+			</dict>
+			<key>description</key>
+			<string>Frankfurter provides daily rates without a key. · Frankfurter 提供每日参考汇率 / 每日參考匯率</string>
+			<key>label</key>
+			<string>Currency provider · 汇率来源 / 匯率來源</string>
+			<key>type</key>
+			<string>popupbutton</string>
+			<key>variable</key>
+			<string>currency_provider</string>
 		</dict>
 		<dict>
 			<key>config</key>
@@ -3561,7 +3482,7 @@ If you need help please do not hesitate to open an issue filling all the questio
 				<true/>
 			</dict>
 			<key>description</key>
-			<string>Required for currency conversion. A free API key, covering up to 100 requests per month, can be acquired at https://fixer.io.</string>
+			<string>Only used with Fixer or APILayer. · 仅用于 Fixer / 僅用於 Fixer</string>
 			<key>label</key>
 			<string>Fixer API</string>
 			<key>type</key>
@@ -3575,14 +3496,14 @@ If you need help please do not hesitate to open an issue filling all the questio
 				<key>default</key>
 				<string></string>
 				<key>placeholder</key>
-				<string>12</string>
+				<string>24</string>
 				<key>required</key>
 				<false/>
 				<key>trim</key>
 				<true/>
 			</dict>
 			<key>description</key>
-			<string>The amount of hours to cache the currencies before checking for new rates, for example, enter "6" to update currencies every 6 hours</string>
+			<string>Hours to cache exchange rates. The default is 24 hours. · 汇率缓存小时数 / 匯率快取時數</string>
 			<key>label</key>
 			<string>Currencies cache duration</string>
 			<key>type</key>
@@ -3603,9 +3524,9 @@ If you need help please do not hesitate to open an issue filling all the questio
 				<true/>
 			</dict>
 			<key>description</key>
-			<string>If you need crypto currencies conversion please enter your API key here. You need to get a free API key from https://coinmarketcap.com/api/pricing. This takes less than a minute.</string>
+			<string>A configured key takes priority over public access. · 优先使用此密钥 / 優先使用此金鑰</string>
 			<key>label</key>
-			<string>Coinmarket API key</string>
+			<string>CoinMarketCap API key</string>
 			<key>type</key>
 			<string>textfield</string>
 			<key>variable</key>
@@ -3615,16 +3536,56 @@ If you need help please do not hesitate to open an issue filling all the questio
 			<key>config</key>
 			<dict>
 				<key>default</key>
+				<false/>
+				<key>required</key>
+				<false/>
+				<key>text</key>
+				<string>CoinMarketCap · 公开币价 / 公開幣價</string>
+			</dict>
+			<key>description</key>
+			<string>Allow quotes without a key. Requests are rate-limited. · 免密钥查询，频率受限 / 免金鑰查詢，頻率受限</string>
+			<key>label</key>
+			<string>Public crypto quotes</string>
+			<key>type</key>
+			<string>checkbox</string>
+			<key>variable</key>
+			<string>crypto_public_api</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
 				<string></string>
 				<key>placeholder</key>
-				<string>12</string>
+				<string>EXAMPLECOIN, NEWCOIN</string>
 				<key>required</key>
 				<false/>
 				<key>trim</key>
 				<true/>
 			</dict>
 			<key>description</key>
-			<string>The amount of hours to cache the crytocurrencies before checking for new rates, for example, enter "6" to update currencies every 6 hours</string>
+			<string>Enter extra CoinMarketCap symbols separated by commas. · 自定义币种，用逗号分隔 / 自訂幣種，以逗號分隔</string>
+			<key>label</key>
+			<string>Additional cryptocurrencies</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>custom_cryptocurrencies</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>1</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Cache quotes for 1 hour by default. Use 0.25 for 15 minutes. · 币价缓存小时数 / 幣價快取時數</string>
 			<key>label</key>
 			<string>Cryptocurrencies cache duration</string>
 			<key>type</key>
@@ -3645,7 +3606,7 @@ If you need help please do not hesitate to open an issue filling all the questio
 				<true/>
 			</dict>
 			<key>description</key>
-			<string>Number of decimals to display for crypto currencies, you can enter -1 to display every single decimal from the conversion</string>
+			<string>Decimal places for cryptocurrency conversions. Use -1 for automatic precision. · 加密货币小数位 / 加密貨幣小數位</string>
 			<key>label</key>
 			<string>Decimals for cryptocurrencies</string>
 			<key>type</key>
@@ -3666,7 +3627,7 @@ If you need help please do not hesitate to open an issue filling all the questio
 				<true/>
 			</dict>
 			<key>description</key>
-			<string>Configure your default VAT percentage for example 16%</string>
+			<string>Default VAT rate (16% if empty). · 默认增值税率 / 預設營業稅率</string>
 			<key>label</key>
 			<string>VAT percentage</string>
 			<key>type</key>
@@ -3687,7 +3648,7 @@ If you need help please do not hesitate to open an issue filling all the questio
 				<true/>
 			</dict>
 			<key>description</key>
-			<string>Add date format so date is formatted the way you need for example: j F, Y, g:i:s You can add multiple formats separating them with a pipe for example: j F, Y, g:i:s | Y F j</string>
+			<string>Separate PHP date formats with |, e.g. Y-m-d | H:i:s. · 日期格式，可用 | 分隔</string>
 			<key>label</key>
 			<string>Add date format</string>
 			<key>type</key>
@@ -3708,7 +3669,7 @@ If you need help please do not hesitate to open an issue filling all the questio
 				<true/>
 			</dict>
 			<key>description</key>
-			<string>For conversions between em, rem</string>
+			<string>For conversions between em, rem · 基准像素 / 基準像素</string>
 			<key>label</key>
 			<string>Set base pixels</string>
 			<key>type</key>
@@ -3727,7 +3688,7 @@ If you need help please do not hesitate to open an issue filling all the questio
 				<string></string>
 			</dict>
 			<key>description</key>
-			<string>Enable to always use Binary mode so 1 MB = 1024 KB if disabled then the IEC Standard is used where 1 MB = 1000 KB</string>
+			<string>Use 1 MB = 1024 kB. The default is 1 MB = 1000 kB. · 强制使用二进制 / 強制使用二進位</string>
 			<key>label</key>
 			<string>Data Storage - Binary Mode</string>
 			<key>type</key>
@@ -3739,7 +3700,7 @@ If you need help please do not hesitate to open an issue filling all the questio
 	<key>variablesdontexport</key>
 	<array/>
 	<key>version</key>
-	<string>4.0.7</string>
+	<string>4.3.3</string>
 	<key>webaddress</key>
 	<string>https://github.com/biati-digital/alfred-calculate-anything</string>
 </dict>

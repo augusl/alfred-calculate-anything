@@ -1,8 +1,17 @@
 {
+    "name": "biati-digital/alfred-calculate-anything",
+    "description": "Natural language calculations and conversions for Alfred",
     "license": "MIT",
-    "minimum-stability": "dev",
-    "prefer-stable": true,
     "require": {
-        "jenssegers/date": "^4.0"
+        "php": "^8.3",
+        "ext-mbstring": "*"
+    },
+    "suggest": {
+        "ext-bcmath": "Keep exact digits for large byte and bit counts",
+        "ext-curl": "Fetch rates from Fixer, Frankfurter and CoinMarketCap",
+        "ext-intl": "Normalize Unicode and localize date names"
+    },
+    "scripts": {
+        "test": "php tests/run.php"
     }
 }

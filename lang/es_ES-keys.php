@@ -2,6 +2,8 @@
 
 return [
     'units' => [
+        'kilómetros' => 'km', 'kilómetro' => 'km', 'centímetros' => 'cm', 'centímetro' => 'cm',
+        'milímetros' => 'mm', 'milímetro' => 'mm', 'galón' => 'gal',
         'horas' => 'hr',
         'hora' => 'hr',
         'seg' => 's',
@@ -153,14 +155,15 @@ return [
     ],
     'time' => [
         'ahora' => 'now',
+        'hoy' => 'today',
         'más ' => '+',
         'mas ' => '+',
         'más' => '+',
         'mas' => '+',
         'menos ' => '-',
         'menos' => '-',
-        'mañana' => '+1 day',
-        'ayer' => '-1 day',
+        'mañana' => 'tomorrow',
+        'ayer' => 'yesterday',
         'días' => 'days',
         'dias' => 'days',
         'día' => 'days',
@@ -173,13 +176,11 @@ return [
         'año' => 'year',
 
         'until' => ['hasta'],
-        'between' => ['entre'],
         'start of' => ['inicio de'],
         'end of' => ['fin de'],
-
-        'stop_words' => ['a', 'en']
     ],
     'currency' => [
+        'dólar' => 'USD', 'dólares' => 'USD', 'dólares canadienses' => 'CAD',
         'pesos mexicanos' => 'MXN',
         'pesos argentinos' => 'ARS',
         'peso argentino' => 'ARS',
@@ -200,13 +201,6 @@ return [
 
         'stop_words' => ['a', '=', 'en'],
     ],
-    'crypto_currency' => [
-        'bitcoins' => 'BTC',
-        'ether' => 'ETH',
-        'etherium' => 'ETH', //mispelled
-
-        'stop_words' => ['a', '=', 'en'],
-    ],
     'percentage' => [
         'más' => '+',
         'mas' => '+',
@@ -216,6 +210,7 @@ return [
         'stop_words' => ['de', 'es']
     ],
     'vat' => [
+        'más' => '+',
         'mas' => '+',
         'menos' => '-',
         'iva' => 'VAT',

@@ -2,16 +2,18 @@
 
 ## Cursor Cloud specific instructions
 
-This is **Calculate Anything**, an Alfred 5 workflow (macOS plugin) written in PHP that performs natural language calculations and conversions (currency, cryptocurrency, units, percentages, px/em/rem, time, VAT, data storage, color).
+This is **Calculate Anything**, an Alfred 6.0.6 workflow for macOS, written in PHP 8.3–8.6. It performs natural language calculations and conversions (currency, cryptocurrency, units, percentages, px/em/rem, time, VAT, data storage, color, text length).
 
 ### Project structure
 
-- `process.php` — main entry point invoked by Alfred; expects `$query` and `$action` PHP variables
+- `info.plist` and `workflow/run.sh` — Alfred Script Filters, settings and PHP selection
+- `process.php` — CLI entry point taking an action and query. Also supports the older `$query` and `$action` include interface
+- `len` and `count` measure the original text in `process.php` before query normalization. They return UTF-8 byte and Unicode code point counts, respectively.
 - `alfred/Alfred.php` — helper functions for Alfred integration (env vars, translations, file I/O)
 - `workflow/calculateanything.php` — core `CalculateAnything` class
 - `workflow/tools/` — individual calculator modules (currency, units, percentage, etc.)
-- `workflow/lib/` — bundled third-party libs (e.g. Convertor for units)
-- `lang/` — translation files (`en_EN.php`, `es_ES.php`, `sv_SE.php` + `-keys.php` variants)
+- `workflow/lib/clear.php` — cache clearing entry point for `_caclear`
+- `lang/` — English, Spanish, Swedish and Simplified/Traditional Chinese translations with `-keys.php` input aliases
 - `data/` — static data files (e.g. `crypto-currencies.json`)
 
 ### Running the application
@@ -22,14 +24,28 @@ Since this is an Alfred workflow (not a web app), test via CLI:
 php -r '$query = "100km to m"; $action = ""; include "process.php";'
 ```
 
-For keyword-triggered actions (time, vat, color), set `$action`:
+For keyword-triggered actions, set `$action` or pass it as the first CLI argument.
 
 ```bash
 php -r '$query = "+15 days"; $action = "time"; include "process.php";'
 php -r '$query = "of 400"; $action = "vat"; putenv("vat_percentage=16"); include "process.php";'
+php process.php len '你好, 世界'
+php process.php count '你好, 世界'
 ```
 
 Output is Alfred-compatible JSON (`{"items": [...]}`).
+
+### Tests and packaging
+
+Run the offline tests, build the workflow and check the packaged Script Filter commands.
+
+```bash
+php tests/run.php
+python3 scripts/package.py
+python3 tests/alfred.py dist/Calculate-Anything-4.3.3.alfredworkflow
+```
+
+Pass PHP binary paths after the archive to check additional versions.
 
 ### Linting
 
@@ -42,7 +58,7 @@ phpmd workflow/ text phpmd.xml
 
 ### Dependencies
 
-- Runtime: `composer install` (installs `jenssegers/date`)
+- Runtime requires PHP CLI with mbstring. Composer installation is optional. Intl provides Unicode normalization and localized dates. BCMath preserves large storage values.
 - Dev tools: `phpcs` and `phpmd` (installed globally via `composer global require`)
-- No automated test suite exists in the repository; validation is done via CLI execution
-- Currency/crypto features require external API keys (fixer.io, coinmarketcap.com) — these are optional for core unit/percentage/time/vat/px testing
+- Live rates use cURL. Fixer and the keyed CoinMarketCap endpoint require keys. Frankfurter and opt-in public CoinMarketCap quotes work without keys. Regression tests use offline fixtures.
+- Use `scripts/update_crypto.py` with complete, ID-sorted active map pages to refresh the bundled directory. See README.md for the request parameters.

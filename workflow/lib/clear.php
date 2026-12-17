@@ -1,17 +1,6 @@
 <?php
 
-/**
- * Clear
- * clears the workflow cache
- * and configuration
- */
+require_once dirname(__DIR__, 2) . '/alfred/Alfred.php';
 
-require_once getcwd() . '/alfred/Alfred.php';
-
-$translations  = \Alfred\getTranslation('config');
-
-$clear = \Alfred\emptyCacheDirectory();
-\Alfred\removeVariable('fixer_source_api');
-
-echo $translations['cache_deleted'];
-return true;
+$messages = \Alfred\getTranslation('config');
+echo $messages[\Alfred\emptyCacheDirectory() ? 'cache_deleted' : 'cache_failed'];
