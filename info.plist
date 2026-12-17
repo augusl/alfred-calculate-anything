@@ -8,7 +8,7 @@
 	<string>Tools</string>
 	<key>connections</key>
 	<dict>
-		<key>02CB4726-DF90-475A-835E-0038EE019394</key>
+		<key>01D4199A-1168-4188-9146-117927449336</key>
 		<array>
 			<dict>
 				<key>destinationuid</key>
@@ -326,7 +326,7 @@
 			<key>type</key>
 			<string>alfred.workflow.input.scriptfilter</string>
 			<key>uid</key>
-			<string>02CB4726-DF90-475A-835E-0038EE019394</string>
+			<string>01D4199A-1168-4188-9146-117927449336</string>
 			<key>version</key>
 			<integer>3</integer>
 		</dict>
@@ -1393,7 +1393,7 @@ If you need help please do not hesitate to open an issue filling all the questio
 **Made with love by https://www.biati.digital**</string>
 	<key>uidata</key>
 	<dict>
-		<key>02CB4726-DF90-475A-835E-0038EE019394</key>
+		<key>01D4199A-1168-4188-9146-117927449336</key>
 		<dict>
 			<key>xpos</key>
 			<real>80</real>
@@ -3700,7 +3700,7 @@ If you need help please do not hesitate to open an issue filling all the questio
 	<key>variablesdontexport</key>
 	<array/>
 	<key>version</key>
-	<string>4.3.3</string>
+	<string>4.3.4</string>
 	<key>webaddress</key>
 	<string>https://github.com/biati-digital/alfred-calculate-anything</string>
 </dict>

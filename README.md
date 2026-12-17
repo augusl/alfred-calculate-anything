@@ -623,7 +623,7 @@ php process.php '' '100km to m'
 language=zh_TW php process.php time '明天下午3點半'
 php tests/run.php
 python3 scripts/package.py
-python3 tests/alfred.py dist/Calculate-Anything-4.3.3.alfredworkflow
+python3 tests/alfred.py dist/Calculate-Anything-4.3.4.alfredworkflow
 ```
 
 Pass one or more PHP binary paths after the archive to verify other versions. The original `$query` and `$action` PHP include interface is still supported. The numeric Script Filter uses [Alfred’s multiple keywords](https://www.alfredapp.com/help/workflows/advanced/keywords/) to pass the matched prefix in `alfred_workflow_keyword`. The package tests simulate that environment, including full-width digits.

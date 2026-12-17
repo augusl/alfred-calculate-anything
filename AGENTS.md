@@ -42,7 +42,7 @@ Run the offline tests, build the workflow and check the packaged Script Filter c
 ```bash
 php tests/run.php
 python3 scripts/package.py
-python3 tests/alfred.py dist/Calculate-Anything-4.3.3.alfredworkflow
+python3 tests/alfred.py dist/Calculate-Anything-4.3.4.alfredworkflow
 ```
 
 Pass PHP binary paths after the archive to check additional versions.

@@ -1,5 +1,9 @@
 # Changelog
 
+### v4.3.4
+
+- Fixed an upgrade issue that could leave only `0` working as a numeric trigger. Importing this version restores all 27 numeric prefixes, including those used by `1usd`, `1btc` and `１公里转米`.
+
 ### v4.3.3
 
 - Fixed clocks before weekdays in English and Chinese. `1200 Monday`, `3pm next Monday` and ISO times ending in `Z` now keep the intended time. Invalid clock minutes are rejected.

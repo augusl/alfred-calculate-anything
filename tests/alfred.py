@@ -100,6 +100,13 @@ def run(workflow, workdir, php):
     assert len(filters) == sum(len(node["config"]["keyword"].split("||")) for node in nodes)
     assert len({(workflow / (filters[k]["uid"] + ".png")).read_bytes() for k in ("time", "时间", "時間")}) == 1
 
+    # Alfred can retain the old "0" keyword when an update reuses that input's UID.
+    retained = {"02CB4726-DF90-475A-835E-0038EE019394": "0"}
+    upgraded = {key for node in nodes
+                for key in retained.get(node["uid"], node["config"]["keyword"]).split("||")}
+    assert upgraded == set(filters), f"Keywords lost on upgrade: {sorted(set(filters) - upgraded)}"
+    assert not filters["1"]["config"]["withspace"]
+
     def query(keyword, argument, **options):
         response = execute(filters[keyword], argument, alfred_workflow_keyword=keyword, **options)
         return json.loads(response)["items"]
@@ -199,6 +206,8 @@ def run(workflow, workdir, php):
     assert query("1", "币安币转BNB", language="zh_CN")[0]["title"] == "1 BNB"
     assert query("1", "比特幣轉聰", language="zh_TW")[0]["title"] == "100,000,000 sats"
     assert query("1", "USD to USD")[0]["icon"]["path"] == "flags/USD.png"
+    assert query("1", "usd", base_currencies="USD")[0]["title"] == "1 USD"
+    assert "Updating" in query("1", "btc", base_currencies="USD", crypto_public_api="1")[0]["title"]
     for code in ("MRU", "SLE", "STN", "VES", "ZWG", "CNH"):
         assert (workflow / query("1", f"{code} to {code}")[0]["icon"]["path"]).is_file()
     assert not query("1", "btc to usd", crypto_public_api="0")[0]["valid"]
