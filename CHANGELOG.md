@@ -1,5 +1,14 @@
 # Changelog
 
+### v4.4.0
+
+- Enhanced world clocks with English, Simplified Chinese, Traditional Chinese, Spanish and Swedish city/region aliases (e.g. `time tokyo`, `time nyc`, `时间 纽约`, `時間 倫敦`), showing the zone name and offset difference in the subtitle.
+- Added `time world` (`时间 世界`, `時間 世界`) and a **World clocks** setting for comparing cities with your local time. Press `⌘+Return` on any date or clock result to copy ISO 8601 with the UTC offset.
+- Added explicit target time zone conversion via `to`/`in`/`->`/`转`/`轉` (e.g. `time 15:00 nyc to tokyo`, `时间 明天上午9点转纽约`).
+- Fixed Chinese dates after a city or a duration. Queries such as `时间 +5 天 今年 纽约` use the city's calendar year.
+- Preserved standalone time zone abbreviations such as `PST` and `JST` and skipped empty date formats.
+- Dates and weekdays now use the first valid time on days that skip midnight. Explicit clock times inside a daylight saving gap are rejected.
+
 ### v4.3.4
 
 - Fixed an upgrade issue that could leave only `0` working as a numeric trigger. Importing this version restores all 27 numeric prefixes, including those used by `1usd`, `1btc` and `１公里转米`.

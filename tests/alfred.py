@@ -1,5 +1,6 @@
 """Run the actual Script Filter shell commands from the packaged workflow."""
 
+from datetime import datetime
 import json
 from pathlib import Path
 import plistlib
@@ -158,6 +159,37 @@ def run(workflow, workdir, php):
     assert query("time", "2024-03-01 - 1 fortnight", date_format="Y-m-d")[0]["arg"] == "2024-02-16"
     weekday = query("time", "2024-03-01 12:00 +2 monday", date_format="Y-m-d H:i")
     assert weekday[0]["arg"] == "2024-03-11 12:00" and weekday[-1]["arg"] == "1710158400"
+    target = query("time", "2024-03-01 12:00 nyc to tokyo", date_format="Y-m-d H:i", timezone="Asia/Shanghai")[0]
+    assert target["arg"] == "2024-03-02 02:00" and "+1h vs local" in target["subtitle"]
+    assert target["mods"]["cmd"]["arg"] == "2024-03-02T02:00:00+09:00"
+    for keyword, phrase in (("时间", "纽约2024年3月1日下午3点转东京"), ("時間", "紐約2024年3月1日下午3點轉東京")):
+        converted = query(keyword, phrase, date_format="| H:i | Y-m-d", world_clocks="纽约, 东京")
+        assert [row["arg"] for row in converted[:3]] == ["05:00", "2024-03-02", "15:00"]
+        assert converted[2]["mods"]["cmd"]["arg"] == "2024-03-01T15:00:00-05:00"
+        assert converted[-1]["arg"] == "1709323200"
+    assert query("时间", "2024年3月1日下午3点转纽约", timezone="Asia/Shanghai")[0]["arg"] == "2024年3月1日 02:00:00"
+    assert query("時間", "2024年3月1日倫敦下午3點轉東京", timezone="Asia/Taipei")[0]["arg"] == "2024年3月2日 00:00:00"
+    assert query("时间", "+1 天 2024年2月29日")[0]["arg"] == "2024年3月1日 00:00:00"
+    assert query("時間", "加1天 2024年2月29日")[0]["arg"] == "2024年3月1日 00:00:00"
+    assert not query("時間", "今天+今年")[0]["valid"]
+    assert query("time", "2024-03-01 to UTC+0530", date_format="P")[0]["arg"] == "+05:30"
+    assert query("time", "2024-03-01 to +05:30", date_format="P")[0]["arg"] == "+05:30"
+    shorthand = query("time", "2024-03-01 -5 to tokyo", date_format="Y-m-d H:i", timezone="Asia/Shanghai")[0]
+    assert shorthand["arg"] == "2024-03-01 14:00"
+    assert shorthand["subtitle"].startswith("UTC-05:00 → Asia/Tokyo (UTC+09:00) · +1h vs local · ")
+    for bad_target in ("2024-03-01 to +5", "2024-03-01 to +001", "2024-03-01 to +0530"):
+        assert not query("time", bad_target)[0]["valid"], bad_target
+    world = query("时间", "世界", timezone="Asia/Shanghai", world_clocks="纽约, 东京", date_format="| H:i")
+    assert len(world) == 2 and "America/New_York" in world[0]["subtitle"] and "Asia/Tokyo" in world[1]["subtitle"]
+    instants = [datetime.strptime(row["mods"]["cmd"]["arg"], "%Y-%m-%dT%H:%M:%S%z") for row in world]
+    assert instants[0] == instants[1] and instants[0].strftime("%H:%M") == world[0]["arg"]
+    single = query("time", "nyc", timezone="America/New_York")
+    assert "America/New_York" in single[0]["subtitle"]
+    assert datetime.fromisoformat(single[0]["mods"]["cmd"]["arg"]).timestamp() == int(single[-1]["arg"])
+    assert not query("time", "2024-03-10 02:30 nyc to UTC")[0]["valid"]
+    assert query("time", "2024-03-10 Sunday America/Havana to UTC", date_format="H:i")[0]["arg"] == "05:00"
+    assert not query("time", "2024-03-10 Sunday 00:30 America/Havana")[0]["valid"]
+    assert query("time", "2024-03-10 01:30 nyc + 1 hour to UTC")[0]["mods"]["cmd"]["arg"] == "2024-03-10T07:30:00+00:00"
     for keyword, text in (("time", "2024-03-01 1200 Monday"), ("time", "2024-03-01 12:00 next Monday"),
                           ("时间", "2024年3月1日 1200 下周一"), ("時間", "2024年3月1日 1200 下週一")):
         result = query(keyword, text, date_format="Y-m-d H:i")
@@ -175,7 +207,8 @@ def run(workflow, workdir, php):
         assert short["arg"] == "2024年3月1日 13:00:00" and short["subtitle"].startswith("UTC-05:00 → UTC+08:00 · ")
     assert not query("time", "2024-03-01 UTC+0860 Monday 09:00")[0]["valid"]
     assert query("time", "2024-03-01 +1 month 12:00+2 mon", date_format="Y-m-d H:i")[0]["arg"] == "2024-04-08 12:00"
-    for keyword, text, zone in (("time", "GMT-5", "-05:00"), ("时间", "现在 UTC", "+08:00"),
+    for keyword, text, zone in (("time", "GMT-5", "-05:00"), ("time", "PST", "-08:00"),
+                                ("时间", "JST", "+09:00"), ("时间", "现在 UTC", "+08:00"),
                                 ("時間", "現在 America/New_York", "+08:00")):
         start = int(time.time())
         clock = query(keyword, text, timezone="Asia/Shanghai", date_format="P")

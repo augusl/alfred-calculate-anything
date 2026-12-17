@@ -54,6 +54,9 @@ return [
         'ago' => '%s前',
         'future' => '%s後',
         'invalid_timezone' => '請在設定中選擇有效的時區',
+        'same_time' => '與本地相同',
+        'vs_local' => '相對本地 %s',
+        'iso_copy' => '複製含時區的 ISO 8601 格式',
     ],
     'vat' => [
         'vat' => '營業稅',

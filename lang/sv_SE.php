@@ -59,6 +59,9 @@ return [
         'until_subtitle' => '%s till %s',
         'notvalid_subtitle' => 'Fyll i ett korrekt datum',
         'format_subtitle' => 'Formatera %s',
+        'same_time' => 'Samma tid',
+        'vs_local' => '%s jämfört med lokal tid',
+        'iso_copy' => 'Kopiera ISO 8601-datum med tidszon',
     ],
     'vat' => [
         'invalid_rate' => 'Ange momssatsen utan tusentalsavgränsare, t.ex. 7,5 %',

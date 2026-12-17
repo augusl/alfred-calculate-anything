@@ -27,7 +27,7 @@ Unit, storage, percentage, typography, date, VAT and color calculations work off
 | 百分比 | `20占50的百分比` | `20佔50的百分比` |
 | 字号 / 字級 | `12像素转rem` | `12像素轉rem` |
 | 时间 / 時間 | `时间 明天下午3点半` | `時間 3個工作日後` |
-| 世界时钟 / 世界時鐘 | `时间 America/New_York` | `時間 Asia/Taipei` |
+| 世界时钟 / 世界時鐘 | `时间 世界`、`时间 纽约`、`时间 15:00 转 东京` | `時間 世界`、`時間 紐約`、`時間 15:00 轉 東京` |
 | UTF-8 字节数 / 位元組數 | `字节数 你好` → 6 | `位元組數 你好` → 6 |
 | Unicode 字符数 / 字元數 | `字符数 你好` → 2 | `字元數 你好` → 2 |
 | 税额 / 稅額 | `增值税 400` | `營業稅 400` 或 `增值稅 400` |
@@ -46,10 +46,12 @@ Unit, storage, percentage, typography, date, VAT and color calculations work off
 - `時間 2024年3月31日 - 1月 下午3點` 表示減一個月，得到 2024 年 2 月 29 日 15:00。計算日期差可用 `今年3月1日至3月 下午3點` 或 `今年3月1日 - 3月1日 下午3點`，結果都是 15 小時。
 - 日期按输入顺序计算。连续加减时请写出每一步的运算符，例如 `时间 2024年3月1日 - 3月 + 1天` 得到 2023 年 12 月 2 日。`下午3点` 和 `下午15点` 都表示 15:00。遇到 `上午13点` 这类冲突写法时会提示修改。
 - 日期按輸入順序計算。連續加減時請寫出每一步的運算符號，例如 `時間 2024年1月31日加1個月加1天` 得到 2024 年 3 月 1 日。`晚上9點` 和 `晚上21點` 都表示 21:00。遇到 `中午10點` 這類衝突寫法時會提示修改。
-- `时间 America/New_York` 显示纽约当地时间。`时间 明天上午9点 America/New_York` 按纽约的日期计算，再换算到你设置的时区。
-- `時間 America/New_York` 顯示紐約當地時間。`時間 明天上午9點 America/New_York` 依紐約的日期計算，再換算到你設定的時區。
-- `时间 GMT+8 下周一上午9点` 按东八区计算。日期后的 `-5` 表示 UTC−5，结果下方会标出时区。要减 5 天，请写 `-5 天`。
-- `時間 GMT+8 下週一上午9點` 依東八區計算。日期後的 `-5` 表示 UTC−5，結果下方會標出時區。要減 5 天，請寫 `-5 天`。
+- `时间 纽约` 显示纽约时间以及相对本地时区的时差。`时间 世界` 列出多个城市。在 **World clocks** 填入 `纽约, 伦敦, 东京` 可自定义列表，并在日期时间结果下显示这些城市的对应时间。按 **Command + Return** 复制含时区偏移的 ISO 8601 时间。
+- `時間 紐約` 顯示紐約時間及其與本地時區的時差。`時間 世界` 列出多個城市。在 **World clocks** 填入 `紐約, 倫敦, 東京` 可自訂清單，並在日期時間結果下顯示這些城市的對應時間。按 **Command + Return** 複製含時區偏移的 ISO 8601 時間。
+- `时间 明天上午9点 纽约` 把纽约明早 9 点换算到本地，`时间 明天上午9点 转 纽约` 把本地明早 9 点换算到纽约。`时间 纽约2024年3月1日下午3点转东京` 得到东京 3 月 2 日早上 5 点。
+- `時間 明天上午9點 紐約` 把紐約明早 9 點換算至本地，`時間 明天上午9點 轉 紐約` 把本地明早 9 點換算至紐約。`時間 紐約2024年3月1日下午3點轉東京` 得到東京 3 月 2 日早上 5 點。
+- `时间 GMT+8 下周一上午9点` 按东八区计算。日期后的 `-5` 表示 UTC−5，`-5 天` 表示减 5 天。指定目标时区可写 `转 UTC-5`、`转 UTC+0530` 或 `转 +05:30`。
+- `時間 GMT+8 下週一上午9點` 依東八區計算。日期後的 `-5` 表示 UTC−5，`-5 天` 表示減 5 天。指定目標時區可寫 `轉 UTC-5`、`轉 UTC+0530` 或 `轉 +05:30`。
 - `时间 1200 下周一` 和 `时间 下周一中午12点` 等效。要指定第 100 个星期一，写 `+100 Mondays`，指定时区可写 `UTC+01:00`。
 - `時間 1200 下週一` 和 `時間 下週一中午12點` 相同。要指定第 100 個星期一，請寫 `+100 Mondays`，指定時區可寫 `UTC+01:00`。
 - `时间 今年 +1 天 America/New_York` 按纽约当地年份计算元旦的次日。`时间 +15 mins` 表示 15 分钟后。
@@ -572,11 +574,19 @@ The clock and time zone can follow the offsets. Both `时间 2024年1月31日加
 <img src="/assets/gifts/time-v3.gif?raw=true">
 </p>
 
-### Time options
+### Time options & World Clocks
 
-Choose the display time zone in **Configure Workflow** or keep the system default. Enter a zone alone, such as `time America/New_York` or `time GMT+8`, to see its local clock. The Unix timestamp stays the same.
+Choose the display time zone in **Configure Workflow** or keep the system default. Enter a time zone or city name alone — such as `time America/New_York`, `time tokyo`, `time nyc`, `time GMT+8` or `时间 纽约` — to see its local clock and offset from your local zone. The Unix timestamp stays the same. Standalone abbreviations such as `time PST` and `time JST` use PHP's interpretation. Use a city or an IANA name for seasonal time changes.
 
-For calculations, the input zone determines the local date and time. For example, `time tomorrow 09:30 America/New_York` uses tomorrow in New York and shows the result in your configured zone. `time seconds until now UTC` returns zero in every zone. Across a daylight saving change, `+ 1 day` keeps the local clock time while `+ 24 hours` measures elapsed time.
+- Type `time world` (or `时间 世界`, `時間 世界`, `time mundo`, `time världsklocka`) to see your local zone alongside UTC, New York, Los Angeles, London, Shanghai and Tokyo.
+- Set **World clocks** to a comma-separated list of city names, IANA zones or fixed offsets such as `New York, Europe/London, +05:30`. This replaces the default list and adds those clocks below date and time results. Differences are relative to your configured local zone at the requested instant.
+- Use `to`, `in`, `->` or Chinese `转`/`轉` to display a time in another zone. Try `time 15:00 to tokyo`, `time 15:00 nyc to london` or `time 1577836800 in tokyo`.
+- For a target zone or a **World clocks** entry, use a `UTC`/`GMT` prefix (`UTC+5`, `UTC+0530`, `GMT-4:30`) or an explicit colon offset (`+05:30`, `-04:00`).
+- Press **Command + Return** on a date or clock result to copy an ISO 8601 timestamp with its UTC offset, such as `2024-03-02T05:00:00+09:00`.
+
+For calculations without a target connector, the input zone determines the local date and time. For example, `time tomorrow 09:30 America/New_York` (or `time tomorrow 09:30 nyc`) uses tomorrow in New York and shows the result in your configured zone. `time seconds until now UTC` returns zero in every zone.
+
+If a zone skips midnight, a date or weekday without a clock starts at the first valid time that day. The workflow rejects explicitly entered times inside the gap. When a clock time occurs twice, specify the offset to choose the occurrence, e.g. `time 2024-11-03 01:30 -04:00 to UTC` or `time 2024-11-03 01:30 -05:00 to UTC`. Across a daylight saving change, `+ 1 day` uses calendar days while `+ 24 hours` measures elapsed time.
 
 Separate multiple [PHP date formats](https://www.php.net/manual/en/datetime.format.php) with a pipe, e.g. `Y-m-d H:i:s | j F Y`. The default Chinese date format is `Y年n月j日 H:i:s`.
 
@@ -623,7 +633,7 @@ php process.php '' '100km to m'
 language=zh_TW php process.php time '明天下午3點半'
 php tests/run.php
 python3 scripts/package.py
-python3 tests/alfred.py dist/Calculate-Anything-4.3.4.alfredworkflow
+python3 tests/alfred.py dist/Calculate-Anything-4.4.0.alfredworkflow
 ```
 
 Pass one or more PHP binary paths after the archive to verify other versions. The original `$query` and `$action` PHP include interface is still supported. The numeric Script Filter uses [Alfred’s multiple keywords](https://www.alfredapp.com/help/workflows/advanced/keywords/) to pass the matched prefix in `alfred_workflow_keyword`. The package tests simulate that environment, including full-width digits.

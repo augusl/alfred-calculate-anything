@@ -59,6 +59,9 @@ return [
         'until_subtitle' => '%s faltantes hasta el %s',
         'notvalid_subtitle' => 'Ingresa una fecha válida',
         'format_subtitle' => 'Formato %s',
+        'same_time' => 'Misma hora',
+        'vs_local' => '%s respecto a la hora local',
+        'iso_copy' => 'Copiar fecha ISO 8601 con zona horaria',
     ],
     'vat' => [
         'invalid_rate' => 'Indica el IVA sin separadores de miles, por ejemplo 7,5 %',

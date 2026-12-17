@@ -59,6 +59,9 @@ return [
         'until_subtitle' => '%s until %s',
         'notvalid_subtitle' => 'Enter a valid date',
         'format_subtitle' => 'Format %s',
+        'same_time' => 'Same time',
+        'vs_local' => '%s vs local',
+        'iso_copy' => 'Copy ISO 8601 date with time zone',
     ],
     'vat' => [
         'invalid_rate' => 'Enter a VAT rate without thousands separators, e.g. 7.5%',

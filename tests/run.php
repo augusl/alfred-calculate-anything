@@ -19,7 +19,7 @@ putenv("alfred_workflow_data=$root");
 putenv('alfred_version=6.0.6');
 putenv('alfred_debug=1');
 putenv('timezone=UTC');
-foreach (explode(' ', 'language decimals decimal_separator number_output_format time_zone time_format date_format '
+foreach (explode(' ', 'language decimals decimal_separator number_output_format time_zone time_format date_format world_clocks '
     . 'base_currency base_currencies fixer_source_api fixer_apikey coinmarket_apikey apikey_fixer apikey_coinmarket '
     . 'currency_decimals crypto_decimals currency_cache_hours cryptocurrency_cache_hours custom_cryptocurrencies currency_provider crypto_public_api '
     . 'datastorage_force_binary vat_value vat_percentage pixels_base base_pixels rerun') as $name) {
@@ -441,6 +441,8 @@ checkQueries([
 putenv('date_format=Y-m-d H:i:s P');
 foreach (['UTC' => 'UTC', 'America/New_York' => 'America/New_York', 'GMT+8' => '+08:00', 'Etc/GMT+8' => '-08:00',
     'UTC+0530' => '+05:30', '+08:00' => '+08:00', '-04:30' => '-04:30',
+    'PST' => '-08:00', 'jSt' => '+09:00', 'PDT' => '-07:00', 'EDT' => '-04:00', 'CEST' => '+02:00',
+    'now PST' => 'Asia/Singapore', 'PST now' => 'Asia/Singapore', '+0 hour JST' => 'Asia/Singapore',
     'now UTC' => 'Asia/Singapore', 'UTC now' => 'Asia/Singapore', 'now -05:00' => 'Asia/Singapore',
     'now America/New_York' => 'Asia/Singapore', 'now EST' => 'Asia/Singapore'] as $query => $display) {
     $before = time();
@@ -451,6 +453,118 @@ foreach (['UTC' => 'UTC', 'America/New_York' => 'America/New_York', 'GMT+8' => '
     $clock = (new DateTimeImmutable("@$stamp"))->setTimezone(new DateTimeZone($display));
     same($clock->format('Y-m-d H:i:s P'), $items[0]['arg'], "display zone for $query");
 }
+// World clock city aliases, target zone conversions, dashboard and multi-zone rows.
+foreach (['tokyo' => 'Asia/Tokyo', 'nyc' => 'America/New_York', 'new york' => 'America/New_York',
+    'sf' => 'America/Los_Angeles', 'london' => 'Europe/London', 'sydney' => 'Australia/Sydney',
+    'mumbai' => 'Asia/Kolkata', 'dubai' => 'Asia/Dubai', 'paris' => 'Europe/Paris'] as $city => $zone) {
+    $items = runQuery($city, 'time')['items'];
+    same(2, count($items), "city clock items for $city");
+    $stamp = (int) $items[1]['arg'];
+    $expected = (new DateTimeImmutable("@$stamp"))->setTimezone(new DateTimeZone($zone));
+    same($expected->format('Y-m-d H:i:s P'), $items[0]['arg'], "city clock for $city");
+    same(true, str_contains($items[0]['subtitle'], $zone), "city subtitle for $city");
+}
+putenv('date_format=Y-m-d H:i:s');
+putenv('timezone=Asia/Shanghai');
+foreach (['zh_CN' => '纽约2024年3月1日下午3点转东京', 'zh_TW' => '紐約2024年3月1日下午3點轉東京'] as $locale => $query) {
+    putenv("language=$locale");
+    $result = runQuery($query, 'time')['items'];
+    same('2024-03-02 05:00:00', $result[0]['arg'], "city before date in $locale");
+    same('2024-03-02T05:00:00+09:00', $result[0]['mods']['cmd']['arg'], "target ISO copy in $locale");
+    same('1709323200', end($result)['arg'], "city-first timestamp in $locale");
+    invalid('新加坡2024年2月30日转伦敦', 'time');
+    invalid('纽约2024年3月10日凌晨2点半转东京', 'time');
+}
+putenv('language');
+checkQueries([
+    '2024-03-01 12:00 nyc' => '2024-03-02 01:00:00',
+    '2024-03-01 12:00 to tokyo' => '2024-03-01 13:00:00',
+    '2024-03-01 12:00 in nyc' => '2024-02-29 23:00:00',
+    '2024-03-01 12:00 nyc to tokyo' => '2024-03-02 02:00:00',
+    '2024-03-01 12:00 london -> sydney' => '2024-03-01 23:00:00',
+    '2024-03-01 12:00 → GMT+9' => '2024-03-01 13:00:00',
+    '2024-03-01 12:00 to UTC+5' => '2024-03-01 09:00:00',
+    '2024-03-01 12:00 to +05:30' => '2024-03-01 09:30:00',
+    '2024-03-01 12:00 to +5:30' => '2024-03-01 09:30:00',
+    '2024-03-01 12:00 to UTC+0530' => '2024-03-01 09:30:00',
+    '2024-03-01 12:00 to UTC+1400' => '2024-03-01 18:00:00',
+    '2024-03-01 12:00 to +20:24' => '2024-03-02 00:24:00',
+    '2024-03-01 -5 to tokyo' => '2024-03-01 14:00:00',
+    '1577836800 to tokyo' => '2020-01-01 09:00:00',
+    '2024-03-01 12:00 + 2 hours to london' => '2024-03-01 06:00:00',
+    '2024-03-01 12:00 nyc - 2024-03-01 12:00 tokyo' => '14 hours',
+    '2024-03-10 01:30 nyc + 1 hour to UTC' => '2024-03-10 07:30:00',
+    '2024-03-10 03:30 nyc to UTC' => '2024-03-10 07:30:00',
+    '2024-03-10 02:30 -05:00 to UTC' => '2024-03-10 07:30:00',
+    '2024-11-03 01:30 -04:00 to UTC' => '2024-11-03 05:30:00',
+    '2024-11-03 01:30 -05:00 to UTC' => '2024-11-03 06:30:00',
+], 'time');
+foreach (['to +5', 'in +1', '转 -5', 'to +001', 'to -001', 'to +100', 'to +530', 'to +0530', 'to +1400',
+    'to +2024', 'to -1401', 'to +0860', 'to +2400'] as $target) {
+    invalid("2024-03-01 $target", 'time');
+}
+foreach (['2024-03-10 02:30 nyc to UTC', '2024-03-31 01:15 london', '2024-10-06 02:15 Australia/Lord_Howe'] as $gap) {
+    invalid($gap, 'time');
+}
+same('Asia/Tokyo (UTC+09:00) · +1h vs local · Format Y-m-d H:i:s', runQuery('2024-03-01 12:00 nyc to tokyo', 'time')['items'][0]['subtitle'], 'target compared to local zone');
+same('UTC-05:00 → Asia/Tokyo (UTC+09:00) · +1h vs local · Format Y-m-d H:i:s', runQuery('2024-03-01 -5 to tokyo', 'time')['items'][0]['subtitle'], 'shorthand offset preserved with target zone');
+same('UTC-05:00 → UTC · -8h vs local · Format Y-m-d H:i:s', runQuery('2024-03-01 -5 to UTC', 'time')['items'][0]['subtitle'], 'shorthand offset preserved with UTC target');
+same('UTC-05:00 · -13h vs local · Format Y-m-d H:i:s', runQuery('2024-03-01 -5 to -05:00', 'time')['items'][0]['subtitle'], 'matching fixed offset omits duplicate arrow');
+same('Asia/Kolkata (UTC+05:30) · -2h30m vs local · Format Y-m-d H:i:s', runQuery('2024-03-01 12:00 to mumbai', 'time')['items'][0]['subtitle'], 'half-hour offset delta');
+same('Asia/Kathmandu (UTC+05:45) · -2h15m vs local · Format Y-m-d H:i:s', runQuery('2024-03-01 12:00 to Asia/Kathmandu', 'time')['items'][0]['subtitle'], 'quarter-hour offset delta');
+same('Asia/Shanghai (UTC+08:00) · Same time · Format Y-m-d H:i:s', runQuery('2024-03-01 12:00 to beijing', 'time')['items'][0]['subtitle'], 'same-zone delta');
+$worldDefault = runQuery('world', 'time')['items'];
+same(6, count($worldDefault), 'default world clock deduplicates local zone');
+same(true, str_starts_with($worldDefault[0]['subtitle'], 'Asia/Shanghai (UTC+08:00) · Same time'), 'local zone first in default dashboard');
+putenv('world_clocks=New York, 东京, Asia/Shanghai, Invalid/Zone, Tokyo');
+$worldCustom = runQuery('world', 'time')['items'];
+same(3, count($worldCustom), 'configured world clocks resolve aliases, deduplicate and skip invalid');
+same(true, str_starts_with($worldCustom[0]['subtitle'], 'America/New_York'), 'first custom world clock');
+same(true, str_starts_with($worldCustom[1]['subtitle'], 'Asia/Tokyo'), 'second custom world clock');
+same(true, str_starts_with($worldCustom[2]['subtitle'], 'Asia/Shanghai'), 'third custom world clock');
+$multi = runQuery('2024-03-01 12:00', 'time')['items'];
+same('2024-03-01 12:00:00', $multi[0]['arg'], 'primary display time');
+same('2024-02-29 23:00:00', $multi[1]['arg'], 'appended NY world clock');
+same('2024-02-29T23:00:00-05:00', $multi[1]['mods']['cmd']['arg'], 'ISO 8601 cmd copy on world clock');
+same('2024-03-01 13:00:00', $multi[2]['arg'], 'appended Tokyo world clock');
+same('1709265600', $multi[4]['arg'], 'timestamp preserved after world clocks and timespan');
+putenv('date_format= | H:i || Y-m-d');
+$dashboard = runQuery('world', 'time')['items'];
+same(3, count($dashboard), 'empty first format on dashboard');
+same($dashboard[0]['title'], substr($dashboard[0]['mods']['cmd']['arg'], 11, 5), 'use first non-empty clock format');
+$multi = runQuery('2024-03-01 12:00', 'time')['items'];
+same(['12:00', '2024-03-01', '23:00', '13:00'], array_column(array_slice($multi, 0, 4), 'arg'), 'skip empty formats');
+putenv('date_format=Y-m-d H:i:s');
+putenv('world_clocks=Not/AZone');
+same(6, count(runQuery('world', 'time')['items']), 'invalid-only world_clocks falls back to defaults');
+putenv('world_clocks');
+putenv('language=zh_CN');
+foreach (['新加坡' => 'Asia/Singapore', '芝加哥' => 'America/Chicago', '日本' => 'Asia/Tokyo',
+    '日内瓦' => 'Europe/Zurich', '纽约' => 'America/New_York', '旧金山' => 'America/Los_Angeles',
+    '雅加达' => 'Asia/Jakarta', '班加罗尔' => 'Asia/Kolkata'] as $city => $zone) {
+    $items = runQuery($city, 'time')['items'];
+    same(2, count($items), "Chinese city clock $city");
+    same(true, str_contains($items[0]['subtitle'], $zone), "Chinese city zone $city");
+}
+checkQueries([
+    '2024年3月1日 12:00 纽约' => '2024-03-02 01:00:00',
+    '2024年3月1日 12:00 转 东京' => '2024-03-01 13:00:00',
+    '2024年3月1日下午3点转纽约' => '2024-03-01 02:00:00',
+    '2024年3月1日纽约下午3点转东京' => '2024-03-02 05:00:00',
+    '纽约下午3点2024年3月1日转东京' => '2024-03-02 05:00:00',
+    '纽约2024年3月1日 - 东京2024年3月1日' => '14小时',
+    'UTC +8 2024年3月1日下午3点转东京' => '2024-03-01 16:00:00',
+    '2024年3月1日 12:00 纽约到2024年3月1日 12:00 东京' => '14小时',
+], 'time');
+same(6, count(runQuery('世界', 'time')['items']), 'Chinese world dashboard');
+same(6, count(runQuery('世界时钟', 'time')['items']), 'Chinese world clock keyword');
+putenv('language=zh_TW');
+checkQueries([
+    '2024年3月1日下午3點轉紐約' => '2024-03-01 02:00:00',
+    '2024年3月1日倫敦下午3點轉雪梨' => '2024-03-02 02:00:00',
+], 'time');
+same(6, count(runQuery('世界時鐘', 'time')['items']), 'Traditional Chinese world clock keyword');
+putenv('language');
 // These two zones are a full day apart, regardless of the time the tests run.
 putenv('date_format=Y-m-d H:i:s');
 putenv('timezone=Pacific/Kiritimati');
@@ -468,6 +582,38 @@ $year = (int) (new DateTimeImmutable('now', new DateTimeZone('Pacific/Honolulu')
 checkQueries(['今天 Pacific/Honolulu' => $local->format('Y-m-d H:i:s'),
     '今年年底 Pacific/Honolulu' => ($year + 1) . '-01-01 23:59:59',
     '1月1日 Pacific/Honolulu' => $year . '-01-02 00:00:00'], 'time');
+// Kiritimati is in 2026, Honolulu is still in 2025. A leading quantity is never a zone.
+$yearBoundary = new DateTimeImmutable('2025-12-31T20:00:00Z');
+foreach (['zh_CN', 'zh_TW'] as $language) {
+    putenv("language=$language");
+    foreach ([
+        '+1 天 今年 Pacific/Honolulu' => '2025-01-03 00:00:00',
+        '+5 天 今年 Pacific/Honolulu' => '2025-01-07 00:00:00',
+        '+1天今年 檀香山' => '2025-01-03 00:00:00',
+        '加 1 天 今年 Pacific/Honolulu' => '2025-01-03 00:00:00',
+        '减 1 天 去年 Pacific/Honolulu' => '2024-01-01 00:00:00',
+        '加1天 2024年3月1日' => '2024-03-02 00:00:00',
+        '加 1 天 2024年3月1日' => '2024-03-02 00:00:00',
+        '减1天 2024年3月1日' => '2024-02-29 00:00:00',
+        '減去 1 天 2024年3月1日' => '2024-02-29 00:00:00',
+        '加上2个月 2024年1月31日' => '2024-03-31 00:00:00',
+        '加上1个月加2天 2024年1月31日' => '2024-03-02 00:00:00',
+        '+1 day 明年 Pacific/Honolulu' => '2026-01-03 00:00:00',
+        '-1 天 去年 Pacific/Honolulu' => '2024-01-01 00:00:00',
+        '+1 天 2025年' => '2025-01-02 00:00:00',
+        '+1 天 2024年2月29日' => '2024-03-01 00:00:00',
+        '+1个月+2天2024年1月31日' => '2024-03-02 00:00:00',
+        str_repeat('-1 月 ', 24) . '今年' => '2024-01-01 00:00:00',
+        '今年 +1000年' => '3026-01-01 00:00:00',
+    ] as $query => $expected) {
+        $timer = (new CalculateAnything($query))->getCalculator('time');
+        same($expected, $timer->processQuery($yearBoundary)[0]['arg'] ?? null, "$language $query");
+    }
+    foreach (['今天+今年', '今天 2025年', '今天 +2024年3月1日', '+2024年3月1日', '加2024年3月1日',
+        '今天加2024年3月1日', '+100 2024年3月1日', '+1000 2024年3月1日', '2024年3月1日 轉 -5'] as $query) {
+        invalid($query, 'time');
+    }
+}
 // Shanghai has entered 2025 while New York is still in 2024.
 putenv('timezone=Asia/Shanghai');
 $newYear = new DateTimeImmutable('2025-01-01T01:00:00Z');
@@ -484,6 +630,9 @@ foreach (['zh_CN', 'zh_TW'] as $language) {
         '今天 +100 Monday' => '2026-11-30 00:00:00', '下午3点明天' => '2025-01-02 15:00:00',
         '下午3點明天' => '2025-01-02 15:00:00', '3pm yesterday' => '2024-12-31 15:00:00',
         '今年 UTC-5 天' => '2024-12-27 08:00:00', '今年 UTC -5 days' => '2024-12-27 08:00:00',
+        '纽约今年3月1日' => '2024-03-01 13:00:00', '紐約 3月1日 下午3點 轉 東京' => '2024-03-02 05:00:00',
+        '纽约1月31日加1个月' => '2024-02-29 13:00:00', '东京今年' => '2024-12-31 23:00:00',
+        '纽约2024年3月1日到东京2024年3月1日几小时' => $language === 'zh_TW' ? '14小時' : '14小时',
     ] as $query => $expected) {
         $timer = new Workflow\Tools\Time(new CalculateAnything(), Alfred\cleanQuery($query));
         same($expected, $timer->processQuery($newYear)[0]['arg'], "$language $query");
@@ -501,8 +650,24 @@ foreach (['zh_CN', 'zh_TW'] as $language) {
         '2024年1月30日23點59分加1個月加2min減1秒' => '2024-03-01 00:00:59',
         '毫秒 直到 +500 毫秒' => '500毫秒', '微秒 到 +1 微秒' => '1微秒'], 'time');
 }
+// Havana skipped midnight on 10 March 2024. Only an explicit clock in the gap is invalid.
+putenv('timezone=America/Havana');
+foreach (['en_EN' => ['today', 'tomorrow', 'yesterday'], 'zh_CN' => ['今天', '明天', '昨天'],
+    'zh_TW' => ['今天', '明天', '昨天']] as $language => [$todayWord, $tomorrowWord, $yesterdayWord]) {
+    putenv("language=$language");
+    foreach ([$todayWord => 10, $tomorrowWord => 9, $yesterdayWord => 11, 'next Sunday' => 9] as $word => $day) {
+        $now = new DateTimeImmutable("2024-03-$day 15:00 UTC");
+        $timer = (new CalculateAnything("$word America/Havana"))->getCalculator('time');
+        same('2024-03-10 01:00:00', $timer->processQuery($now)[0]['arg'] ?? null, "$language $word on midnight gap");
+        $timer = (new CalculateAnything("$word 00:00 America/Havana"))->getCalculator('time');
+        same(false, $timer->processQuery($now)[0]['valid'] ?? true, "$language $word explicit midnight");
+    }
+}
 putenv('language');
+checkQueries(['start of 1990 America/Lima to America/Lima' => '1990-01-01 01:00:00'], 'time');
+invalid('1990-01-01 00:00 America/Lima', 'time');
 putenv('timezone=America/New_York');
+invalid('2024-03-10 02:30', 'time');
 checkQueries(['2024-03-10T06:59:59Z' => '2024-03-10 01:59:59', '2024-03-10T07:00:00Z' => '2024-03-10 03:00:00',
     '2024-11-03T06:00:00Z' => '2024-11-03 01:00:00',
     '2024-03-09T15:00:00Z + 1 day' => '2024-03-10 11:00:00', '2024-03-09 10:00 + 1 day' => '2024-03-10 10:00:00',

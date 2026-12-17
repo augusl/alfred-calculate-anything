@@ -12,12 +12,16 @@ class Time extends Calculator
     protected const SECTION = 'time';
     private const DURATION = '(?:year|month|fortnight|week|weekday|day|hour|minute|second|millisecond|microsecond)s?';
     private const DAY_NAME = '(?:mon|tue|wed|thu|fri|sat|sun|monday|tuesday|wednesday|thursday|friday|saturday|sunday)';
-    private const RELATIVE_DAY = '(?:today|tomorrow|yesterday)';
+    private const DAY_PHRASE = '(?:(?:(?:next|last|previous|this|first|second|third|fourth|fifth) )?'
+        . self::DAY_NAME . '|today|tomorrow|yesterday)\b';
     private const NUMERIC_DATE = '\d{1,4}-\d{1,2}-\d{1,4}';
     private const OFFSET_UNIT = '(?:' . self::DURATION . '|' . self::DAY_NAME . 's?)';
     private const QUANTITY = '\d+ *' . self::OFFSET_UNIT . '\b';
-    private const CHINESE_UNIT = '(?:工作日|小时|小時|分钟|分鐘|天|日|星期|周|週|月|年|毫秒|微秒|秒)';
-    private const ZONE_OFFSET = '[+-](?:[01]?\d|2[0-3])(?::?[0-5]\d)?';
+    // A year followed by a month, or a month followed by a day, belongs to a calendar date.
+    private const CHINESE_UNIT = '(?:工作日|小时|小時|分钟|分鐘|天|日|星期|周|週|毫秒|微秒|秒'
+        . '|月(?! *\d+ *[日号號])|年(?! *\d+ *月))';
+    private const MIXED_UNIT = '(?:' . self::OFFSET_UNIT . '\b|[个個]? *' . self::CHINESE_UNIT . ')';
+    private const SIGNED_QUANTITY = '(?:[+-]|加上?|[减減]去?) *\d+ *' . self::MIXED_UNIT;
     private DateTimeZone $zone;
     private DateTimeImmutable $now;
 
@@ -45,24 +49,39 @@ class Time extends Calculator
             if (strlen($this->query) > 512) {
                 return $this->invalid($this->lang['notvalid_subtitle']);
             }
+            if (WorldClock::isWorldQuery($this->query)) {
+                return $this->worldClock($this->now);
+            }
             if ($this->chinese()) {
                 $interval = $this->chineseInterval($this->query);
                 if ($interval !== null) {
                     return $interval;
                 }
             }
-            $query = $this->translateDate($this->query);
-            if (preg_match('/^(days?|hours?|minutes?|seconds?|milliseconds?|microseconds?) until (.+)$/D', $query, $match)) {
-                return $this->until(rtrim($match[1], 's'), $match[2]);
-            }
-            // A minus before a quantity is an offset, even when more offsets follow it.
-            if (preg_match('/^(.+) - (?!' . self::QUANTITY . ')(.+)$/D', $query, $match)) {
-                return $this->difference($this->date($match[1]), $this->date($match[2]));
-            }
-            return $this->output($this->date($query), $query);
+            [$text, $target] = WorldClock::splitTarget($this->query);
+            return $this->calculate($this->translateDate($text), $target);
         } catch (\DateException | \DateRangeError | \ValueError) {
             return $this->invalid($this->lang['notvalid_subtitle']);
         }
+    }
+
+    private function calculate(string $query, ?DateTimeZone $target): array
+    {
+        if (!$target && preg_match('/^(days?|hours?|minutes?|seconds?|milliseconds?|microseconds?) until (.+)$/D', $query, $match)) {
+            return $this->until(rtrim($match[1], 's'), $match[2]);
+        }
+        // A minus before a quantity is an offset, even when more offsets follow it.
+        if (!$target && preg_match('/^(.+) - (?!' . self::QUANTITY . ')(.+)$/D', $query, $match)) {
+            return $this->difference($this->date($match[1]), $this->date($match[2]));
+        }
+        $date = $this->date($query);
+        // PHP also recognizes abbreviations such as PST that are not IANA identifiers.
+        // Match the whole query so "now PST" remains a calculation in the display zone.
+        if ($date == $this->now && !is_numeric($query)) {
+            $target ??= strcasecmp($query, $date->format('e')) === 0
+                ? $date->getTimezone() : WorldClock::resolveZone($query);
+        }
+        return $this->output($date, $query, $target);
     }
 
     private function date(string $text): DateTimeImmutable
@@ -77,8 +96,8 @@ class Time extends Calculator
 
     private function hasClock(string $text): bool
     {
-        // PHP supplies midnight for "today" even when no clock was entered.
-        return date_parse(preg_replace('/\b' . self::RELATIVE_DAY . '\b/', '', $text))['hour'] !== false;
+        // PHP supplies midnight for relative days and weekdays without an explicit clock.
+        return date_parse(preg_replace('/\b' . self::DAY_PHRASE . '/', '', $text))['hour'] !== false;
     }
 
     private function splitOffsets(string $text): array
@@ -92,10 +111,7 @@ class Time extends Calculator
             ? '\d{3,4}' : '\d{4}|0\d{2}';
         $zone = '(?:gmt|utc)[+-]\d+(?::\d+)?|[+-](?:' . $compact . '|\d+:\d+)';
         $literal = '(?:' . $calendar . '|' . $zone . ')(?= +' . self::DAY_NAME . '\b)';
-        $units = self::OFFSET_UNIT . '\b';
-        if ($this->chinese()) {
-            $units .= '|[个個]? *' . self::CHINESE_UNIT;
-        }
+        $units = $this->chinese() ? self::MIXED_UNIT : self::OFFSET_UNIT . '\b';
         $pattern = '/' . $literal . '|([+-]) *(\d+) *(' . $units . ')/u';
         $offsets = [];
         $base = preg_replace_callback($pattern, static function ($shift) use (&$offsets) {
@@ -149,14 +165,29 @@ class Time extends Calculator
         }
         $text = $this->normalizeDate($text, $base);
         $parts = date_parse($text);
-        if ($zone && ($parts['is_localtime'] || preg_match('/(?<!\S)' . self::ZONE_OFFSET . '(?!\S)/', $text))) {
+        if ($zone && ($parts['is_localtime'] || preg_match('/(?<!\S)' . WorldClock::ZONE_OFFSET . '(?!\S)/', $text))) {
             throw new ValueError('Multiple time zones');
         }
         $date = $this->parseDate($text, $base, $parts);
         if (DateTimeImmutable::getLastErrors() !== false || abs($date->getOffset()) >= 86400) {
             throw new ValueError('Invalid calendar date');
         }
+        $this->validateClock($text, $parts, $date);
         return $date;
+    }
+
+    /** PHP silently moves nonexistent local clocks forward across a daylight saving gap. */
+    private function validateClock(string $text, array $parts, DateTimeImmutable $date): void
+    {
+        $relative = $parts['relative'] ?? [];
+        if ($parts['hour'] === false || $parts['hour'] === 24
+            || !empty($relative['hour']) || !empty($relative['minute']) || !empty($relative['second'])) {
+            return;
+        }
+        $clock = sprintf('%02d:%02d:%02d', $parts['hour'], $parts['minute'], $parts['second']);
+        if ($date->format('H:i:s') !== $clock && $this->hasClock($text)) {
+            throw new ValueError('Nonexistent local time');
+        }
     }
 
     private function parseDate(string $text, DateTimeImmutable $base, array $parts): DateTimeImmutable
@@ -233,7 +264,7 @@ class Time extends Calculator
     /** Separate the zone from the clock before PHP can read "+0800 Monday" as 800 Mondays. */
     private static function fixedOffset(string $offset): string
     {
-        if (!preg_match('/^' . self::ZONE_OFFSET . '$/D', $offset)) {
+        if (!preg_match('/^' . WorldClock::ZONE_OFFSET . '$/D', $offset)) {
             throw new ValueError('Invalid time zone offset');
         }
         return ' ' . $offset;
@@ -248,15 +279,11 @@ class Time extends Calculator
             static fn($match) => self::fixedOffset($match[1]),
             $text
         );
-        static $zones;
-        if ($zones === null) {
-            $names = DateTimeZone::listIdentifiers(DateTimeZone::ALL_WITH_BC);
-            $zones = array_combine(array_map('strtolower', $names), $names);
-        }
+        $zones = WorldClock::ianaZones();
         $words = preg_split('/ +/', trim($text));
         foreach ($words as $index => $word) {
             $name = $zones[$word] ?? null;
-            if ($name !== null || preg_match('/^' . self::ZONE_OFFSET . '$/D', $word)) {
+            if ($name !== null || preg_match('/^' . WorldClock::ZONE_OFFSET . '$/D', $word)) {
                 unset($words[$index]);
                 return [implode(' ', $words), new DateTimeZone($name ?? $word)];
             }
@@ -268,7 +295,7 @@ class Time extends Calculator
     {
         if (preg_match('/^(start|end) of (year|\d{4})$/D', $text, $parts)) {
             $year = $parts[2] === 'year' ? $base->format('Y') : $parts[2];
-            return $year . ($parts[1] === 'start' ? '-01-01 00:00:00' : '-12-31 23:59:59');
+            return $year . ($parts[1] === 'start' ? '-01-01' : '-12-31 23:59:59');
         }
         // PHP reads a comma before the year as a time in "31 December, 2021".
         $text = preg_replace('/([a-z]), (?=\d{4}\b)/', '$1 ', $text);
@@ -277,14 +304,12 @@ class Time extends Calculator
             [$month, $day] = $parts[1] > 12 ? [$parts[2], $parts[1]] : [$parts[1], $parts[2]];
             $text = sprintf('%04d-%02d-%02d%s', $parts[3], $month, $day, $parts[4]);
         }
-        $modifier = '(?:next|last|previous|this|first|second|third|fourth|fifth)';
-        $dayPhrase = '(?:(?:' . $modifier . ' )?' . self::DAY_NAME . '|' . self::RELATIVE_DAY . ')\b';
         // Validate HHMM after a date without turning "1200 seconds" into a clock.
         if (preg_match('/^' . self::NUMERIC_DATE . ' /', $text)) {
-            $text = preg_replace('/ (\d{2})(\d{2})(?= ' . $dayPhrase . '|$)/D', ' $1:$2', $text);
+            $text = preg_replace('/ (\d{2})(\d{2})(?= ' . self::DAY_PHRASE . '|$)/D', ' $1:$2', $text);
         }
         // PHP resets a preceding clock at a weekday. Keep the whole day phrase together.
-        if (preg_match('/^(.+?) (' . $dayPhrase . '.*)$/D', $text, $parts) && $this->hasClock($parts[1])) {
+        if (preg_match('/^(.+?) (' . self::DAY_PHRASE . '.*)$/D', $text, $parts) && $this->hasClock($parts[1])) {
             return $parts[2] . ' ' . $parts[1];
         }
         return $text;
@@ -336,6 +361,7 @@ class Time extends Calculator
         if ($query === '' || $query === 'time') {
             return 'now';
         }
+        $query = WorldClock::replaceAliases($query);
         // Separate "2min减1秒" and resolve aliases before choosing the Chinese calendar year.
         $chinese = $this->chinese();
         if ($chinese) {
@@ -373,7 +399,10 @@ class Time extends Calculator
             || preg_match("~^$distance *(.+?) *$quantity$~uD", $query, $parts)) {
             return $this->until(rtrim($this->keywords[$parts[2]], 's'), $this->translateDate($parts[1]));
         }
-        if (!preg_match("~^(?:从|從)? *(.+?) *(?:到|至) *(.+?)(?: *(?:$remaining|有|相差)? *$quantity)?$~uD", $query, $parts)) {
+        // Translate the two sides independently when the second date starts with a city.
+        // A minus before a number is still ambiguous until the calendar has been parsed.
+        $separator = '(?:到|至| - (?=\p{L})|-(?= *\p{Han}))';
+        if (!preg_match("~^(?:从|從)? *(.+?) *$separator *(.+?)(?: *(?:$remaining|有|相差)? *$quantity)?$~uD", $query, $parts)) {
             return null;
         }
         $start = $this->date($this->translateDate($parts[1]));
@@ -384,20 +413,33 @@ class Time extends Calculator
 
     private function chineseDate(string $query): string
     {
-        if (preg_match('/^(\d+) *[个個]? *(' . self::CHINESE_UNIT . ') *([前后後])$/uD', $query, $parts)) {
-            return ($parts[3] === '前' ? '-' : '+') . $parts[1] . ' ' . $this->keywords[$parts[2]];
+        // Keep a leading city outside the date grammar. Otherwise "纽约2024年"
+        // reaches PHP as a relative duration of 2024 years.
+        $query = trim(preg_replace('/ +/', ' ', $query));
+        $prefix = '';
+        $zone = null;
+        if (!preg_match('/^' . self::SIGNED_QUANTITY . '/u', $query)
+            && preg_match('/^((?:utc|gmt) ' . WorldClock::ZONE_OFFSET . '|\S+) (.+)$/D', $query, $parts)) {
+            $zone = WorldClock::resolveZone($parts[1]);
         }
-        $query = $this->chineseCalendar($query);
+        if ($zone !== null) {
+            $prefix = $parts[1] . ' ';
+            $query = $parts[2];
+        }
+        if (preg_match('/^(\d+) *[个個]? *(' . self::CHINESE_UNIT . ') *([前后後])$/uD', $query, $parts)) {
+            return $prefix . ($parts[3] === '前' ? '-' : '+') . $parts[1] . ' ' . $this->keywords[$parts[2]];
+        }
+        $query = $this->chineseCalendar($query, $zone);
         $aliases = [];
         foreach ($this->aliases() as $word => $value) {
             if (is_string($value) && preg_match('/\p{Han}/u', $word)) {
                 $aliases[$word] = " $value ";
             }
         }
-        return strtr(str_replace(['个', '個'], '', $query), $aliases);
+        return $prefix . strtr(str_replace(['个', '個'], '', $query), $aliases);
     }
 
-    private function chineseCalendar(string $query): string
+    private function chineseCalendar(string $query, ?DateTimeZone $zone): string
     {
         // Resolve 星期一 before looking for a quantity such as "+1 星期".
         $query = preg_replace_callback('/([上下本這这]?)(?:周|週|星期)([一二三四五六日天])/u', static function ($parts) {
@@ -411,22 +453,29 @@ class Time extends Calculator
             return ' ' . $days[$parts[2]] . ' ' . $week . ' ';
         }, $query);
         $query = preg_replace_callback(
-            '/(凌晨|上午|中午|下午|晚上)? *(\d{1,2}) *[点點] *(半|整|\d{1,2}分?)?/u',
+            '/(凌晨|上午|中午|下午|晚上)? *(\d{1,2}) *[点點] *(半|整|\d{1,2}(?!\d| *[年月])分?)?/u',
             $this->chineseClock(...),
             $query
         );
         // Use the same input zone for the calendar year and for the calculation.
-        [$base] = $this->splitOffsets($query);
-        [, $zone] = $this->splitZone($base);
+        if ($zone === null) {
+            [$base] = $this->splitOffsets($query);
+            [, $zone] = $this->splitZone($base);
+        }
         $year = (int) $this->now->setTimezone($zone ?? $this->zone)->format('Y');
+        // Parse the calendar independently of leading shifts, keeping their order for splitOffsets().
+        preg_match('/^(?:' . self::SIGNED_QUANTITY . ' *)*/u', $query, $leading);
+        $query = substr($query, strlen($leading[0]));
+        // Preserve explicit durations before expanding 今年. Between dates "-" starts a range.
+        $query = preg_replace('/((?:\+|加上?|[减減]去?) *\d{4,}) *年(?! *\d+ *月)/u', '$1 years ', $query);
         $query = strtr($query, ['今年' => "{$year}年", '明年' => ($year + 1) . '年', '去年' => ($year - 1) . '年']);
         $query = preg_replace('/(\d{4}) *年年?初/u', ' start of $1 ', $query);
         $query = preg_replace('/(\d{4}) *年年?[末底]/u', ' end of $1 ', $query);
-        $start = '(^|until |(?<=\S) *- *)';
+        $start = '(^|until |(?<=\d:\d\d) +|(?<=\S) *- *)';
         $query = preg_replace("~$start(\d{4}) *年(?! *\d+ *月)~u", ' $1 $2-01-01 ', $query);
         // A clock such as 15:00, 3点 or 3 pm cannot supply the day of the month.
         $dayPattern = '(\d++)(?! *(?:[点點:.]|[ap]\.?m(?![a-z])))(?: *[日号號])?';
-        return preg_replace_callback(
+        $query = preg_replace_callback(
             "~$start(?:(\d{4}) *年 *)?(\d+) *月(?: *$dayPattern)?~u",
             static function ($parts) use ($year) {
                 [, $prefix, $calendarYear, $month] = $parts;
@@ -444,6 +493,11 @@ class Time extends Calculator
             },
             $query
         );
+        // Never translate an unconsumed calendar year into thousands of relative years.
+        if (preg_match('/\d{4} *年|\d+ *年 *\d+ *月|\d+ *月 *\d+ *[日号號]/u', $query)) {
+            throw new ValueError('Invalid calendar expression');
+        }
+        return $leading[0] . $query;
     }
 
     private function chineseClock(array $parts): string
@@ -562,7 +616,7 @@ class Time extends Calculator
         }
         $formats = is_array($configured) ? $configured : explode('|', (string) $configured);
         $formats = array_map('trim', array_filter($formats, 'is_string'));
-        return array_filter($formats) ?: [$default];
+        return array_values(array_filter($formats)) ?: [$default];
     }
 
     private function formatDate(DateTimeImmutable $date, string $format): string
@@ -585,27 +639,51 @@ class Time extends Calculator
         }, $format);
     }
 
-    private function output(DateTimeImmutable $date, string $query): array
+    private function worldClock(DateTimeImmutable $instant): array
     {
-        // A trailing "-5" is also the beginning of "-5 days". Show how it was read.
+        $format = $this->formats()[0];
+        $zones = WorldClock::dashboardZones($this->zone, $this->workflow->getSetting('world_clocks'));
+        return array_map(fn(DateTimeZone $zone) => $this->worldClockItem($instant, $zone, $format), $zones);
+    }
+
+    private function worldClockItem(DateTimeImmutable $instant, DateTimeZone $zone, string $format): array
+    {
+        $date = $instant->setTimezone($zone);
+        return $this->dateItem($date, $format, WorldClock::label($date, $this->zone, $this->lang));
+    }
+
+    private function dateItem(DateTimeImmutable $date, string $format, string $subtitle): array
+    {
+        $value = $this->formatDate($date, $format);
+        return [
+            'title' => $value,
+            'arg' => $value,
+            'subtitle' => $subtitle,
+            'mods' => [
+                'cmd' => [
+                    'valid' => true,
+                    'arg' => $date->format('c'),
+                    'subtitle' => $this->lang['iso_copy'],
+                ],
+            ],
+        ];
+    }
+
+    private function output(DateTimeImmutable $date, string $query, ?DateTimeZone $targetZone): array
+    {
         $source = preg_match('/ [+-]\d{1,4}$/D', $query) ? $date->format('P') : null;
-        // A zone on its own shows its local clock. Calculations use the display zone.
-        if ($date != $this->now || preg_match('/\bnow\b|' . self::QUANTITY . '/', $query)) {
-            $date = $date->setTimezone($this->zone);
-        }
-        $hint = '';
-        if ($source !== null) {
-            $target = $date->format('P');
-            $hint = $source === $target ? "UTC$source · " : "UTC$source → UTC$target · ";
-        }
+        $date = $date->setTimezone($targetZone ?? $this->zone);
+        $hint = $this->outputHint($date, $source, $targetZone);
+        $formats = $this->formats();
         $items = [];
-        foreach ($this->formats() as $format) {
-            $value = $this->formatDate($date, $format);
-            $items[] = [
-                'title' => $value,
-                'arg' => $value,
-                'subtitle' => $hint . sprintf($this->lang['format_subtitle'], $format),
-            ];
+        foreach ($formats as $format) {
+            $items[] = $this->dateItem($date, $format, $hint . sprintf($this->lang['format_subtitle'], $format));
+        }
+        $shown = $date->getTimezone()->getName();
+        foreach (WorldClock::configuredZones($this->workflow->getSetting('world_clocks')) as $clockZone) {
+            if ($clockZone->getName() !== $shown) {
+                $items[] = $this->worldClockItem($date, $clockZone, $formats[0]);
+            }
         }
         if ($date != $this->now) {
             $span = $this->span($this->now, $date);
@@ -615,5 +693,19 @@ class Time extends Calculator
         $stamp = (string) $date->getTimestamp();
         $items[] = ['title' => $stamp, 'arg' => $stamp, 'subtitle' => $this->lang['timestamp']];
         return $items;
+    }
+
+    private function outputHint(DateTimeImmutable $date, ?string $source, ?DateTimeZone $targetZone): string
+    {
+        if ($targetZone !== null) {
+            $prefix = $source !== null && $targetZone->getName() !== $source ? "UTC$source → " : '';
+            return $prefix . WorldClock::label($date, $this->zone, $this->lang) . ' · ';
+        }
+        // A trailing "-5" is also the beginning of "-5 days". Show how it was read.
+        if ($source !== null) {
+            $target = $date->format('P');
+            return $source === $target ? "UTC$source · " : "UTC$source → UTC$target · ";
+        }
+        return '';
     }
 }
